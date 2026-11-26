@@ -1,0 +1,2439 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>LUMIÈRE — Oje Deneyimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#171114; --bg2:#211a1e; --panel:#241d21; --ink:#f6ede6; --ink-dim:#cdbfb4;
+  --accent:#c8102e; --gold:#d9a441; --line:rgba(246,237,230,.14);
+  --card:#2a2126; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --radius:22px; --shelf:rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#faf3ec; --bg2:#f3e7da; --panel:#fffaf4; --ink:#2b1d22; --ink-dim:#6f5a5e;
+    --line:rgba(43,29,34,.14); --card:#ffffff; --shadow:0 24px 50px rgba(90,40,50,.16);
+    --shelf:rgba(120,70,40,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Playfair Display",serif}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:15svh 1.25rem 4rem;overflow:hidden;background:#171114;color:#f6ede6}
+.hero-art{position:absolute;inset:0;pointer-events:none}
+.hero-art video{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,5,9,.68),rgba(14,5,9,.34) 42%,rgba(14,5,9,.44) 68%,rgba(14,5,9,.8))}
+.badge-temp{position:absolute;top:1.1rem;left:50%;transform:translateX(-50%);z-index:6;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.45rem 1rem;color:#f6ede6;background:rgba(0,0,0,.42);backdrop-filter:blur(6px);white-space:nowrap}
+.hero h1{font-size:clamp(3.2rem,13vw,8.5rem);font-weight:900;letter-spacing:.06em;margin:0;line-height:1;position:relative;z-index:2}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(46px) rotate(4deg)}
+.hero .tagline{font-size:clamp(1.05rem,2.6vw,1.5rem);color:#f3e7db;max-width:34rem;margin:1.4rem auto 0;line-height:1.7;position:relative;z-index:2;background:rgba(12,4,8,.42);backdrop-filter:blur(6px);border-radius:16px;padding:.75rem 1.2rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hero .sub{margin-top:.6rem;font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);position:relative;z-index:2}
+.scroll-hint{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:#e9d8ca;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;z-index:2}
+.scroll-hint .wheel{width:24px;height:40px;border:2px solid #e9d8ca;border-radius:14px;position:relative}
+.scroll-hint .wheel::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:9px;margin-left:-2.5px;border-radius:3px;background:var(--accent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+
+/* ---------- PINNED SCENES ---------- */
+.pin-wrap{position:relative}
+.scene{min-height:100svh;display:flex;align-items:center;overflow:hidden;position:relative}
+.scene-inner{width:min(1200px,100%);margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.scene h2{font-size:clamp(2rem,5vw,3.4rem);margin:.4rem 0 1rem;line-height:1.15}
+.kicker{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+/* ---------- RITUAL: scrolling performs a 3-act manicure on a sticky stage ---------- */
+.ritual-wrap{position:relative;height:480vh;background:#171114}
+.ritual{position:sticky;top:0;height:100svh;overflow:hidden;background:#171114;color:#f6ede6}
+#paintCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.26}
+.ritual-dim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,6,10,.85),rgba(15,6,10,.55) 42%,rgba(15,6,10,.9))}
+.ritual-ui{position:relative;z-index:3;height:100%;width:min(1240px,100%);margin:0 auto;padding:2.4rem 1.5rem 1.1rem;display:flex;flex-direction:column}
+.ritual-head{text-align:center;max-width:46rem;margin:0 auto}
+.ritual-head .kicker{color:#ffd9a0}
+.ritual-head h2{font-size:clamp(1.65rem,4.2vw,2.6rem);margin:.3rem 0 .4rem;line-height:1.12;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.act-texts{position:relative;min-height:3.6rem}
+.act-text{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.act-text.on{opacity:1;transform:none}
+.act-text h3{font-size:clamp(1.12rem,2.6vw,1.45rem);margin:0 0 .2rem;color:#ffe3c2}
+.act-text p{margin:0;color:rgba(246,237,230,.88);line-height:1.55;font-size:.94rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.ritual-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:2.4rem;padding:.4rem 0}
+.stage-persp{perspective:1300px;flex:0 0 auto}
+#ritualFlip{transform-style:preserve-3d;will-change:transform}
+.stage{position:relative;width:min(400px,84vw,46svh);aspect-ratio:1120/1560;border-radius:26px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.55);background:#2a1218;will-change:filter}
+.stage-scene{position:absolute;inset:0;will-change:opacity}
+.scene-bottle{background:radial-gradient(120% 90% at 50% 28%,#4d1724 0%,#2b0e16 56%,#190910 100%)}
+.stage-glow{position:absolute;left:50%;top:60%;width:82%;padding-top:82%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.55),transparent 65%);filter:blur(12px);opacity:.25;pointer-events:none}
+.bottle-box{position:absolute;left:50%;bottom:9%;width:47%;aspect-ratio:416/776;transform:translateX(-50%);z-index:2}
+.bottle-box img{position:absolute;left:0;width:100%}
+.bottle-body{bottom:0}
+.bottle-cap{top:0;z-index:3;transform-origin:50% 92%;will-change:transform}
+.neck-glow{position:absolute;left:50%;top:26.5%;width:36%;padding-top:13%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,96,118,.9),rgba(200,16,46,.28) 70%,transparent);opacity:0;z-index:2;pointer-events:none}
+.brush-full{position:absolute;width:64%;right:-13%;top:1%;opacity:0;z-index:4;will-change:transform,opacity;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));pointer-events:none}
+.drop{position:absolute;left:54.5%;top:79%;width:15px;height:21px;margin-left:-7px;border-radius:50%/62% 62% 38% 38%;background:radial-gradient(circle at 35% 28%,#ff8d9d,#c8102e 55%,#7d0c20);box-shadow:inset 0 -3px 5px rgba(0,0,0,.3);opacity:0;z-index:5;pointer-events:none}
+.scene-hand .hand-bg{width:100%;height:100%;object-fit:cover}
+.brush-tip{position:absolute;left:0;top:0;width:37%;opacity:0;z-index:6;will-change:transform,opacity;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));pointer-events:none}
+.shine-sweep{position:absolute;top:-12%;bottom:-12%;width:34%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5) 45%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.5) 55%,transparent);transform:translateX(-160%) skewX(-14deg);mix-blend-mode:soft-light;opacity:0;pointer-events:none;z-index:5}
+.stage-colorname{position:absolute;left:0;right:0;bottom:5%;text-align:center;opacity:0;transform:translateY(14px);z-index:7;pointer-events:none;will-change:opacity,transform}
+.cn-pill{display:inline-block;background:rgba(255,248,238,.82);backdrop-filter:blur(5px);border-radius:16px;padding:.5rem 1.15rem .6rem;box-shadow:0 12px 28px rgba(60,5,20,.35)}
+.cn-name{display:block;font-family:"Playfair Display",serif;font-size:clamp(1.45rem,6vw,2rem);line-height:1.05;color:#5c0f1e}
+.cn-code{display:block;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a4a3a;margin-top:.2rem}
+.ritual-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.85rem;width:252px;flex:0 0 auto}
+.ritual-steps li{display:flex;gap:.8rem;align-items:flex-start;padding:.85rem .95rem;border:1px solid rgba(246,237,230,.16);border-radius:16px;background:rgba(20,10,14,.5);backdrop-filter:blur(4px);opacity:.5;transition:opacity .3s ease,border-color .3s ease,background .3s ease}
+.ritual-steps li.active{opacity:1;border-color:var(--gold);background:rgba(38,17,24,.78)}
+.ritual-steps li.done{opacity:.92;border-color:rgba(200,16,46,.6)}
+.ritual-steps .st-ic{width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:2px solid rgba(246,237,230,.4);display:grid;place-items:center;font-size:.78rem;font-weight:800;color:rgba(246,237,230,.85)}
+.ritual-steps li.active .st-ic{border-color:var(--gold);color:#ffd9a0}
+.ritual-steps li.done .st-ic{background:var(--accent);border-color:var(--accent);color:#fff}
+.ritual-steps b{display:block;font-size:.95rem;line-height:1.3}
+.ritual-steps small{color:rgba(246,237,230,.72);line-height:1.45;display:block;margin-top:.15rem;font-size:.8rem}
+.ritual-hud{display:flex;align-items:center;gap:1rem;width:min(780px,100%);margin:0 auto}
+.r-meter{position:relative;width:52px;height:52px;flex:0 0 auto}
+.r-meter svg{width:52px;height:52px;transform:rotate(-90deg);display:block}
+.r-meter .ring-bg{fill:none;stroke:rgba(246,237,230,.28);stroke-width:4}
+.r-meter .ring-fg{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:119.4}
+.r-meter span{position:absolute;inset:0;display:grid;place-items:center;font-size:.7rem;font-weight:800}
+.r-bar{flex:1;height:5px;border-radius:99px;background:rgba(246,237,230,.22);overflow:hidden}
+.ritual-cta{flex:0 0 auto;opacity:.35;filter:saturate(.35);pointer-events:none;transition:opacity .45s ease,filter .45s ease,box-shadow .45s ease}
+.ritual-cta.show{opacity:1;filter:none;pointer-events:auto;box-shadow:0 16px 34px rgba(200,16,46,.5)}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px}
+
+/* ---------- COLOR STAGE: self-playing theater — five REAL hand videos, one
+   per hero color, each filmed with that exact polish already on the nails.
+   Beside the screen stands a REAL-TIME 3D glass bottle (Three.js): a
+   lathe-turned bottle — clearcoat glass shell with studio-environment
+   reflections, the shade's lacquer solid inside it, a long glossy black
+   cap with a gold band — standing on the warm stage floor with a real
+   shadow. On every
+   color change it enters BACK-TO-FRONT: it starts deep in the background
+   (small at the horizon; entry point alternating back-right / back-left /
+   back-center) and approaches the camera along the floor, growing only by
+   perspective, while spinning around its own VERTICAL axis like a top —
+   the spin decelerating as it arrives, large, front-center, facing front,
+   then floating. The stage backdrop never changes; only the bottle, the
+   video and a whisper of ambient tint change. ---------- */
+.stage-sec{padding:6.5rem 1.5rem;background:var(--bg)}
+.theater{position:relative;width:min(1100px,100%);margin:0 auto;border-radius:30px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#3a2230 0%,#241419 55%,#170d12 100%);color:#f6ede6;border:1px solid rgba(246,237,230,.12);box-shadow:var(--shadow);padding:2.4rem 1.6rem 1.9rem}
+.theater-glow{position:absolute;inset:0;pointer-events:none;opacity:.16;background:radial-gradient(55% 42% at 28% 34%,#a31630 0%,transparent 70%)}
+.theater .spot{position:absolute;top:-12%;left:50%;transform:translateX(-50%);width:75%;height:62%;background:radial-gradient(ellipse at 50% 0%,rgba(255,230,190,.20),transparent 62%);pointer-events:none}
+.theater-head{position:relative;text-align:center}
+.theater-head h2{font-size:clamp(2rem,5vw,3.2rem);margin:.35rem 0 .4rem}
+.theater-sub{color:rgba(246,237,230,.75);margin:0 auto;max-width:32rem;line-height:1.65;font-size:.95rem}
+.stage-nameblock{position:relative;text-align:center;margin-top:1.4rem;min-height:6.2rem}
+.color-name{font-family:"Playfair Display",serif;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.1;color:#fff}
+.color-code{letter-spacing:.28em;font-size:.78rem;text-transform:uppercase;color:#ffd9a0;margin-top:.3rem}
+.color-count{font-size:.82rem;letter-spacing:.2em;color:rgba(246,237,230,.6);margin-top:.25rem}
+.theater-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:2rem;align-items:end;margin-top:.6rem}
+.bottle-zone{position:relative;height:308px;perspective:1150px;overflow:hidden}
+#bottleCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.screen-zone{position:relative}
+.screen{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;width:min(100%,392px);max-height:520px;margin:0 auto;border:1px solid rgba(255,215,160,.35);box-shadow:0 30px 60px rgba(0,0,0,.5);background:#0f0a0d}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.screen video.on{opacity:1}
+.screen-tag{position:absolute;left:.8rem;bottom:.8rem;z-index:5;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(10,4,8,.55);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.32rem .7rem}
+.stage-controls{position:relative;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;align-items:stretch;margin-top:1.7rem}
+.chip{display:flex;flex-direction:column;align-items:center;gap:.25rem;background:rgba(255,255,255,.06);border:1px solid rgba(246,237,230,.18);border-radius:16px;padding:.55rem .7rem .72rem;color:#f6ede6;min-width:78px;position:relative;transition:border-color .3s ease,background .3s ease}
+.chip img{height:46px;width:auto}
+.chip .c-name{font-size:.78rem;font-weight:700;line-height:1.2;text-align:center}
+.chip .c-bar{position:absolute;left:10px;right:10px;bottom:6px;height:3px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.chip .c-bar i{display:block;height:100%;width:0%;background:var(--gold)}
+.chip.sel{border-color:var(--gold);background:rgba(255,255,255,.13)}
+.stage-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;background:transparent;border:1px solid rgba(246,237,230,.3);border-radius:16px;padding:.55rem .9rem;color:#ffd9a0;min-width:74px;font-weight:800;font-size:.78rem}
+.stage-toggle .tg-ic{font-size:1rem;line-height:1}
+.mini-hand{position:relative;width:min(225px,56vw);aspect-ratio:1120/1560;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35);flex:0 0 auto;background:#e9dcc8}
+.mini-hand img{width:100%;height:100%;object-fit:cover}
+.nail-overlay{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- FEATURES ---------- */
+.features{padding:7rem 1.5rem;background:var(--bg)}
+.features .wrap{width:min(1200px,100%);margin:0 auto}
+.features h2{font-size:clamp(2rem,5vw,3.2rem);margin:.4rem 0 2.5rem}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.7rem;box-shadow:var(--shadow)}
+.feat .num{font-family:"Playfair Display",serif;font-size:2.6rem;color:var(--accent);line-height:1}
+.feat h3{font-size:1.35rem;margin:.9rem 0 .5rem}
+.feat p{color:var(--ink-dim);line-height:1.75;margin:0}
+
+/* ---------- LAB ---------- */
+.lab{padding:6rem 1.5rem 8rem;background:var(--bg2)}
+.lab-inner{width:min(920px,100%);margin:0 auto}
+.lab-head{text-align:center;margin-bottom:2.5rem}
+.lab-head h2{font-size:clamp(2.2rem,5.5vw,3.6rem);margin:.4rem 0 .6rem}
+.lab-head p{color:var(--ink-dim);max-width:38rem;line-height:1.75;margin:0 auto}
+
+/* hand stage */
+.hand-stage{max-width:470px;margin:0 auto}
+.hand-persp{perspective:1200px}
+#handFlip{transform-style:preserve-3d;will-change:transform}
+.hand-panel{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:1.2rem 1rem .6rem;box-shadow:var(--shadow)}
+.hand-photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1120/1560;background:#e9dcc8}
+.hand-photo img{width:100%;height:100%;object-fit:cover}
+.hand-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-tag{position:absolute;left:.7rem;bottom:.7rem;z-index:5;font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#fff;background:rgba(10,4,8,.55);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.3rem .65rem}
+.mini-hand video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hand-live{animation:breathe 7s ease-in-out infinite alternate;transform-origin:50% 85%;will-change:transform}
+@keyframes breathe{from{transform:scale(1) translateY(0)}to{transform:scale(1.018) translateY(-4px)}}
+.hand-shadow{height:26px;width:72%;margin:.4rem auto 0;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),transparent 70%);filter:blur(5px);opacity:.55}
+.hand-panel .hand-name{text-align:center;padding:.7rem 0 .5rem}
+.hand-panel .hand-name strong{font-family:"Playfair Display",serif;font-size:1.35rem;display:block}
+.hand-panel .hand-name span{color:var(--ink-dim);font-size:.88rem}
+
+/* labeled thumbnail of the OTHER dimension (shape when color is main, color when shape is main) */
+.mini-dim{display:flex;align-items:center;gap:.7rem;margin:.35rem .4rem .55rem;padding:.55rem .65rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.mini-dim .mini-thumb{flex:0 0 auto;width:52px;height:64px;border-radius:9px;overflow:hidden;background:#e9dcc8}
+.mini-dim .mini-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-dim .mini-text{display:flex;flex-direction:column;gap:.15rem;text-align:left;min-width:0}
+.mini-dim .mini-k{font-size:.64rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.mini-dim .mini-v{font-size:.84rem;font-weight:600;color:var(--ink);line-height:1.4}
+.honest-note{max-width:470px;margin:.7rem auto 0;font-size:.8rem;line-height:1.6;color:var(--ink-dim);text-align:center}
+.finale .honest-note{margin-left:auto;margin-right:auto}
+
+/* compact in-flow summary strip */
+.design-strip{max-width:470px;margin:1.1rem auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;box-shadow:var(--shadow)}
+.design-strip .ds-text{flex:1;font-size:.86rem;color:var(--ink-dim);line-height:1.55}
+.design-strip .ds-text b{color:var(--ink)}
+.design-strip .btn{flex:0 0 auto;padding:.6rem 1.1rem;min-height:44px;font-size:.85rem}
+
+/* control groups */
+.controls{margin-top:3.5rem;display:flex;flex-direction:column;gap:3rem}
+.step-block h3{display:flex;align-items:baseline;gap:.7rem;font-size:1.5rem;margin:0 0 .3rem}
+.step-block h3 .n{font-family:"Manrope";font-size:.75rem;font-weight:800;letter-spacing:.15em;color:#fff;background:var(--accent);border-radius:99px;padding:.3rem .65rem}
+.step-block .hint{color:var(--ink-dim);font-size:.92rem;margin:0 0 1rem}
+.rail{display:flex;gap:.8rem;overflow-x:auto;padding:.9rem .4rem 1.1rem;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.opt{scroll-snap-align:center;flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:.8rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;min-width:92px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;position:relative}
+.opt .lbl{font-size:.88rem;font-weight:700;text-align:center;line-height:1.3}
+.opt.sel{border-color:var(--accent);transform:scale(1.08);box-shadow:0 14px 30px rgba(200,16,46,.25);z-index:1}
+.opt.sel::after{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--accent)}
+.swatch{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.35);box-shadow:inset 0 -8px 14px rgba(0,0,0,.25),inset 0 6px 10px rgba(255,255,255,.35)}
+.shape-ic{width:30px;height:44px}
+.addon .tick{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:transparent}
+.opt .oz{font-size:.6rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:.12rem .45rem;line-height:1.3;text-align:center}
+.addon.sel .tick{background:var(--accent);border-color:var(--accent);color:#fff}
+.addon.sel{transform:scale(1.05)}
+
+/* bottle shelf */
+.family{margin-bottom:1.6rem}
+.family h4{margin:1rem 0 .2rem;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.shelf{display:flex;gap:1rem;overflow-x:auto;padding:1.2rem .5rem 0;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-end}
+.shelf::-webkit-scrollbar{display:none}
+.shelf-wrap{position:relative}
+.shelf-wrap::after{content:"";position:absolute;left:0;right:0;bottom:52px;height:10px;border-radius:6px;background:linear-gradient(180deg,var(--shelf),transparent);pointer-events:none}
+.bottle{scroll-snap-align:center;flex:0 0 auto;background:transparent;border:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.4rem .3rem 0;min-height:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.4);position:relative}
+.bottle img{height:158px;width:auto;border-radius:8px;transition:filter .3s ease}
+.bottle .b-name{font-size:.82rem;font-weight:700;margin-top:.45rem;line-height:1.25;text-align:center;max-width:96px}
+.bottle .b-no{font-size:.72rem;color:var(--ink-dim);font-weight:600}
+.bottle:hover{transform:translateY(-5px)}
+.bottle.sel{transform:translateY(-10px)}
+.bottle.sel img{filter:drop-shadow(0 14px 16px rgba(200,16,46,.35))}
+.bottle.sel .b-name{color:var(--accent)}
+.bottle.sel::after{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:999px;padding:.85rem 1.7rem;font-weight:800;font-size:.95rem;min-height:48px;text-decoration:none}
+.btn-main{background:var(--accent);color:#fff}
+.btn-main:active{transform:scale(.98)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn-gold{background:var(--gold);color:#241a05}
+
+/* ---------- NAZLICAN: one big living 3D heart button, nothing else.
+   The heart is a real-time Three.js CRYSTAL GLASS model (transmission
+   shell over a glowing deep-red core) beating lub-dub over a warm
+   glow with floating heart particles. Pressing it opens the scene:
+   a single pre-produced montage video file plays as-is (real bunny
+   footage with the heart, flaming arrow, explosion and the song
+   composited into the file itself — no live overlays).
+   The only words on the button: «Buraya Bas Nazlıcan». */
+.nazli{padding:7.5rem 1.5rem 8.5rem;text-align:center;background:radial-gradient(820px 460px at 50% 40%,rgba(255,64,96,.20),transparent 62%),radial-gradient(560px 320px at 50% 58%,rgba(217,164,65,.12),transparent 65%),var(--bg)}
+.nazli-cta{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.nazli-arrow{width:clamp(58px,13vw,104px);flex:0 0 auto;margin-inline-end:clamp(2px,2vw,14px);animation:nazliPoint 1.5s ease-in-out infinite}
+@keyframes nazliPoint{0%,100%{transform:translateX(0)}50%{transform:translateX(11px)}}
+.nazli-btn{position:relative;background:none;border:none;padding:0;width:clamp(260px,66vw,350px);aspect-ratio:1/.94;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nazli-halo{position:absolute;inset:-6% -10%;border-radius:50%;background:radial-gradient(circle,rgba(255,60,90,.55),rgba(255,120,80,.18) 45%,transparent 68%);animation:nazliHalo 1.15s ease-in-out infinite;pointer-events:none}
+@keyframes nazliHalo{0%,100%{transform:scale(.92);opacity:.55}12%{transform:scale(1.02);opacity:.8}30%{transform:scale(.97);opacity:.65}38%{transform:scale(1.1);opacity:.95}55%{transform:scale(1);opacity:.6}}
+#nazHeart3d{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 22px 34px rgba(200,16,46,.4))}
+.nazli-btn-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding-bottom:13%;pointer-events:none;line-height:1.15;z-index:2}
+.nazli-btn-txt .ln1{font-size:clamp(1.25rem,5.2vw,1.7rem);font-weight:800;letter-spacing:.02em;color:#fff;text-shadow:0 2px 12px rgba(90,0,15,.55)}
+.nazli-btn-txt .nm{font-family:"Playfair Display",serif;font-size:clamp(1.9rem,8vw,2.7rem);font-weight:700;color:#fff;text-shadow:0 2px 12px rgba(90,0,15,.55)}
+.nazli-stage{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;background:radial-gradient(120% 100% at 50% 28%,#3a1622 0%,#1c0b13 72%)}
+.nazli-stage.open{display:flex}
+.nazli-frame{position:relative;width:min(94vw,49svh,400px);aspect-ratio:508/960;border-radius:28px;overflow:hidden;background:#2a121c;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.nazli-frame video.bunny{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion: reduce){
+  .nazli-halo,.nazli-arrow{animation:none}
+}
+
+/* ---------- FINALE ---------- */
+.finale{padding:7rem 1.5rem 8rem;text-align:center;background:radial-gradient(800px 400px at 50% 0%,rgba(200,16,46,.18),transparent 65%),var(--bg)}
+.finale h2{font-size:clamp(2.2rem,6vw,3.8rem);margin:.4rem 0 1rem}
+.finale p{color:var(--ink-dim);max-width:34rem;margin:0 auto 1rem;line-height:1.8}
+#finaleSummary{font-weight:700;color:var(--ink)}
+.finale .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.finale .btn{width:auto}
+.finale-hand{margin:1.8rem auto .6rem;width:min(245px,62vw)}
+footer{padding:2rem 1.5rem 3rem;text-align:center;color:var(--ink-dim);font-size:.82rem;border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+  .hero{padding-top:11svh}
+  .hero-art video{object-position:center 38%}
+  .scene-inner{grid-template-columns:1fr;gap:1.6rem;text-align:center}
+  .ritual-ui{padding:2rem 1rem .9rem}
+  .ritual-main{flex-direction:column;gap:.85rem}
+  .stage{width:min(400px,86vw,37svh)}
+  .act-texts{min-height:4.2rem}
+  .ritual-steps{flex-direction:row;width:100%;gap:.5rem}
+  .ritual-steps li{flex:1 1 0;min-width:0;padding:.55rem .35rem;gap:.35rem;flex-direction:column;align-items:center;text-align:center}
+  .ritual-steps li>span:last-child{min-width:0}
+  .ritual-steps small{display:none}
+  .ritual-steps b{font-size:.74rem}
+  .ritual-steps .st-ic{width:22px;height:22px;font-size:.7rem}
+  .ritual-hud{gap:.7rem}
+  .ritual-cta{padding:.8rem 1.05rem;font-size:.85rem}
+  .feat-grid{grid-template-columns:1fr}
+  .theater{padding:1.8rem 1rem 1.5rem}
+  .theater-grid{grid-template-columns:1fr;gap:1.2rem}
+  .bottle-zone{height:252px}
+  .screen{width:min(80vw,320px)}
+  .bottle img{height:138px}
+  .design-strip{flex-direction:column;text-align:center}
+}
+@media (prefers-reduced-motion: reduce){
+  .hand-live{animation:none}
+  .scroll-hint .wheel::after{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 1) HERO -->
+<header class="hero" id="hero">
+  <div class="badge-temp">Geçici isim · Marka yakında açıklanacak</div>
+  <div class="hero-art" aria-hidden="true">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg">
+      <source src="assets/hero-video.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <p class="sub">Scrollytelling Oje Deneyimi</p>
+  <h1 id="brandName" aria-label="LUMIÈRE">LUMIÈRE</h1>
+  <p class="tagline">Her şey tek bir fırça darbesiyle başlar. Kaydır — rengin tırnağında canlanışını izle.</p>
+  <div class="scroll-hint"><div class="wheel"></div><span>Kaydır ve boyamaya başla</span></div>
+</header>
+
+<!-- 2) RITUAL — scrolling performs a manicure in 3 acts on a sticky full-screen stage:
+     bottle opens → brush paints each nail → second coat + shine with the color name.
+     The lacquer-flow frames remain only as a faint background wash. -->
+<div class="ritual-wrap" id="ritualWrap">
+<section class="ritual" id="paintScene" aria-label="Kaydırarak manikür tamamlama sahnesi">
+  <canvas id="paintCanvas" role="img" aria-label="Arka planda soluk kırmızı lake akışı"></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="glossGrad" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs></svg>
+  <div class="ritual-dim" aria-hidden="true"></div>
+  <div class="ritual-ui">
+    <div class="ritual-head">
+      <p class="kicker">Kaydırarak Uygula</p>
+      <h2>Manikürü sen tamamla</h2>
+      <div class="act-texts">
+        <div class="act-text on"><h3>1 · Şişe Açılıyor</h3><p>Kaydırmaya başla: kapak döner, fırça renkle yüklenip damlasını bırakır.</p></div>
+        <div class="act-text"><h3>2 · Renk Sürülüyor</h3><p>Fırça elin üzerinde — her tırnak sırayla Kiraz Bordo ile dolar.</p></div>
+        <div class="act-text"><h3>3 · İkinci Kat + Parlaklık</h3><p>İkinci kat rengi derinleştirir, parlaklık tüm tırnakları mühürler.</p></div>
+      </div>
+    </div>
+    <div class="ritual-main">
+      <div class="stage-persp">
+        <div id="ritualFlip">
+          <div class="stage" id="ritualStage">
+            <div class="stage-scene scene-bottle" id="sceneBottle">
+              <div class="stage-glow" id="stageGlow" aria-hidden="true"></div>
+              <div class="bottle-box">
+                <img class="bottle-body" src="assets/bottle-body.png" alt="" />
+                <div class="neck-glow" id="neckGlow" aria-hidden="true"></div>
+                <img class="bottle-cap" id="bottleCap" src="assets/bottle-cap.png" alt="Kiraz Bordo oje şişesi ve kapağı" />
+              </div>
+              <img class="brush-full" id="brushFull" src="assets/brush-full.png" alt="" aria-hidden="true" />
+              <div class="drop" id="ritualDrop" aria-hidden="true"></div>
+            </div>
+            <div class="stage-scene scene-hand" id="sceneHand" style="opacity:0;visibility:hidden">
+              <img class="hand-bg" src="assets/hand-crop.jpg" alt="Üzerinde manikür tamamlanan gerçek el" />
+              <svg class="nail-overlay" viewBox="0 0 1120 1560" preserveAspectRatio="none" aria-hidden="true"><g id="ritualNails"></g></svg>
+              <div class="shine-sweep" id="shineSweep" aria-hidden="true"></div>
+            </div>
+            <img class="brush-tip" id="brushTip" src="assets/brush-tip.png" alt="" aria-hidden="true" />
+            <div class="stage-colorname" id="stageColorName" aria-hidden="true">
+              <span class="cn-pill"><span class="cn-name">Kiraz Bordo</span><span class="cn-code">No 10 · İki Kat · Parlak Bitiş</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ol class="ritual-steps" id="ritualSteps">
+        <li><span class="st-ic">1</span><span><b>Şişe Açılıyor</b><small>Kapak döner, fırça renkle yüklenir</small></span></li>
+        <li><span class="st-ic">2</span><span><b>Renk Sürülüyor</b><small>Beş tırnak tek tek dolar</small></span></li>
+        <li><span class="st-ic">3</span><span><b>İkinci Kat + Parlaklık</b><small>Renk derinleşir, parlaklık mühürlenir</small></span></li>
+      </ol>
+    </div>
+    <div class="ritual-hud">
+      <div class="r-meter" aria-hidden="true">
+        <svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="19"></circle><circle class="ring-fg" id="ritualRing" cx="22" cy="22" r="19"></circle></svg>
+        <span id="ritualPct">%0</span>
+      </div>
+      <div class="r-bar"><div class="progress-fill" id="ritualProgress"></div></div>
+      <a class="btn btn-main ritual-cta" id="ritualCta" href="#lab">Şimdi kendi renginle dene</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 3) COLOR STAGE — a self-playing theater (no scroll scrubbing). Five REAL
+     hand videos, one per hero color: in each clip the nails were painted
+     that exact color in front of the camera — nothing is re-graded or
+     overlaid. A color change is a short cross-dissolve between the clips,
+     with nothing laid over the video. Beside the screen stands the shade's
+     bottle as a REAL-TIME 3D MODEL (Three.js): lathe-turned glass shell
+     with studio reflections, the lacquer solid inside, a long glossy
+     black cap with a gold band, a real shadow on the warm floor.
+     On every change it enters BACK-TO-FRONT — starting deep in the
+     background (small at the horizon; back-right, back-left, back-center
+     in turn) and approaching the camera along the floor, growing only by
+     perspective, spinning around its own vertical axis like a top with a
+     decelerating spin, arriving large at front-center facing front, then
+     floating — with a soft rolling sound. Same stage backdrop always.
+     The small clickable shade chips below still use the real photographed
+     bottles. -->
+<section class="stage-sec" id="colorScene">
+  <div class="theater" id="theater">
+    <div class="theater-glow" id="theaterGlow" aria-hidden="true"></div>
+    <div class="spot" aria-hidden="true"></div>
+    <div class="theater-head">
+      <p class="kicker" style="color:#ffd9a0">Kahraman Renkler</p>
+      <h2>Renk Sahnesi</h2>
+      <p class="theater-sub">Şişe sahneye derinlikten girer: bir sağ arkadan, bir sol arkadan, bir ortadan — topaç gibi kendi ekseninde dönerek kameraya yaklaşır, önde büyüyüp durur; renk gerçek bir elde canlanır. Kendiliğinden oynar — ya da bir şişeye dokun, sahne senin olsun.</p>
+    </div>
+    <div class="stage-nameblock">
+      <div class="color-name" id="stageNameTitle">Kiraz Bordo</div>
+      <div class="color-code" id="stageColorCode">No 10 · Pembe &amp; Kırmızı</div>
+      <div class="color-count" id="stageColorCount">1 / 5</div>
+    </div>
+    <div class="theater-grid">
+      <div class="bottle-zone" id="bottleZone" aria-hidden="true">
+        <canvas id="bottleCanvas"></canvas>
+      </div>
+      <div class="screen-zone">
+        <div class="screen" id="stageScreen">
+          <video class="on" muted loop playsinline preload="auto" poster="assets/stage/n10.jpg" aria-label="Kiraz Bordo rengi gerçekten sürmüş gerçek el videosu"><source src="assets/stage/n10.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="auto" poster="assets/stage/n5.jpg" aria-label="Gül Beji rengi gerçekten sürmüş gerçek el videosu"><source src="assets/stage/n5.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="auto" poster="assets/stage/n4.jpg" aria-label="Karamel rengi gerçekten sürmüş gerçek el videosu"><source src="assets/stage/n4.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="auto" poster="assets/stage/n21.jpg" aria-label="Bebek Mavisi rengi gerçekten sürmüş gerçek el videosu"><source src="assets/stage/n21.mp4" type="video/mp4" /></video>
+          <video muted loop playsinline preload="auto" poster="assets/stage/n19.jpg" aria-label="Lavanta rengi gerçekten sürmüş gerçek el videosu"><source src="assets/stage/n19.mp4" type="video/mp4" /></video>
+          <span class="screen-tag">Gerçek çekim · canlı renk</span>
+        </div>
+      </div>
+    </div>
+    <div class="stage-controls" id="stageControls"></div>
+  </div>
+</section>
+
+<!-- 4) FEATURES -->
+<section class="features" id="features">
+  <div class="wrap">
+    <p class="kicker">Neden Lumière?</p>
+    <h2>Küçük formül, büyük fark</h2>
+    <div class="feat-grid">
+      <article class="feat" data-anim="left"><div class="num">01</div><h3>10 Güne Kadar Kalıcılık</h3><p>Esnek polimer ağı, rengi çatlamadan ve solmadan günlerce tırnakta tutar.</p></article>
+      <article class="feat" data-anim="up"><div class="num">02</div><h3>60 Saniyede Kuruma</h3><p>Hızlı kuruyan formül; ikinci katı beklemeden gününe devam edersin.</p></article>
+      <article class="feat" data-anim="right"><div class="num">03</div><h3>Temiz İçerik</h3><p>10 zararlı kimyasalden arındırılmış, vegan ve hayvanlar üzerinde test edilmemiş formül.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5) LAB -->
+<section class="lab" id="lab">
+  <div class="lab-inner">
+    <div class="lab-head">
+      <p class="kicker">Laboratuvar</p>
+      <h2>Kendi manikürünü tasarla</h2>
+      <p>On dokuz renkte üretilmiş tam kombinasyon görselleri gelir — Kiraz Bordo (No 10), Lavanta (No 19), Gül Beji (No 5), Karamel (No 4), Bebek Mavisi (No 21), Kum Beji (No 1), Sütlü Kahve (No 2), Fildişi (No 3), Kakao (No 6), Bebek Pembesi (No 7), Pudra Gül (No 8), Fuşya (No 9), Şarap Bordo (No 11), Mercan (No 12), Gece Mavisi (No 13), Zümrüt (No 14), Gece Moru (No 15), Antrasit (No 16) ve Bitter Çikolata (No 17): şekli ya da bitişi değiştir — görsel her seferinde değişir; kombinasyonun üretilmişse birebir o görsel, henüz üretilmemişse aynı rengin en yakın üretilmiş kombinasyonu gelir ve etiketi gösterilen kombinasyonu açıkça söyler. Kombinasyon görseli henüz hiç olmayan beş renkte (Simsiyah No 18, Mint No 20, Limon Sarısı No 22, Şeftali No 23, Leylak No 24) bir şişeye dokun — o rengin gerçek fotoğrafı ya da videosu; bir şekle dokun — o şeklin nötr tonda, doğal uzunlukta gerçek fotoğrafı; bitiş bu renklerde yalnızca özet metninde yer alır ve düğmeleri bunu üzerinde yazar. Üst üste bindirme yok.</p>
+    </div>
+
+    <div class="hand-stage">
+      <div class="hand-persp">
+        <div id="handFlip">
+          <div class="hand-panel">
+            <div class="hand-live">
+              <div class="hand-photo" id="handPhoto">
+                <img id="labMediaImg" src="assets/stage/n10.jpg" alt="Kiraz Bordo rengi gerçekten sürmüş gerçek el fotoğrafı" />
+                <video id="labMediaVideo" muted loop playsinline preload="auto" poster="assets/stage/n10.jpg" aria-label="Seçili rengi gerçekten sürmüş gerçek el videosu"><source src="assets/stage/n10.mp4" type="video/mp4" /></video>
+                <span class="media-tag" id="labMediaTag">Gerçek video · renk: Kiraz Bordo</span>
+              </div>
+            </div>
+            <div class="hand-name"><strong id="handColorName">Kiraz Bordo</strong><span id="handColorMeta">No 10 · gerçek video — yalnızca renk örneği</span></div>
+            <div class="mini-dim" id="miniDim">
+              <div class="mini-thumb"><img id="miniDimImg" src="assets/lab/shape-badem.jpg" alt="Badem şeklinin nötr tondaki gerçek fotoğrafı" /></div>
+              <div class="mini-text"><span class="mini-k" id="miniDimKind">Şekil örneği</span><span class="mini-v" id="miniDimLabel">Gerçek fotoğraf — Badem şekli, nötr tonda</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hand-shadow" id="handShadow"></div>
+    </div>
+
+    <div class="design-strip" aria-live="polite">
+      <div class="ds-text" id="dsText">—</div>
+      <button class="btn btn-main" id="viewDesign" type="button">Tasarımımı Gör</button>
+    </div>
+    <p class="honest-note">Not: Tam kombinasyon görselleri şu renklerde hazır — Kiraz Bordo (No 10): 30 kombinasyonun tamamı; Lavanta (No 19): 30 kombinasyonun tamamı; Gül Beji (No 5): 30 kombinasyonun tamamı; Karamel (No 4): 30 kombinasyondan 23'ü; Bebek Mavisi (No 21): 30 kombinasyonun tamamı; Kum Beji (No 1): 30 kombinasyondan 24'ü; Sütlü Kahve (No 2): 30 kombinasyonun tamamı; Fildişi (No 3): 30 kombinasyondan 29'u; Kakao (No 6): 30 kombinasyondan 29'u; Bebek Pembesi (No 7): 30 kombinasyondan 21'i; Pudra Gül (No 8): 30 kombinasyondan 22'si; Fuşya (No 9): 30 kombinasyondan 20'si; Şarap Bordo (No 11): 30 kombinasyondan 21'i; Mercan (No 12): 30 kombinasyondan 24'ü; Gece Mavisi (No 13): 30 kombinasyondan 29'u; Zümrüt (No 14): 30 kombinasyondan 26'sı; Gece Moru (No 15): 30 kombinasyondan 24'ü; Antrasit (No 16): 30 kombinasyondan 14'ü; Bitter Çikolata (No 17): 30 kombinasyondan 15'i. Toplam 720 kombinasyondan 471'i hazır. Bu renklerde şekil ya da bitiş seçimi görseli her seferinde değiştirir: kombinasyonun üretilmişse birebir onu, üretilmemişse bu rengin en yakın üretilmiş kombinasyonunu gösterir (orta uzunlukta) — etiket ve açıklama, gösterilen kombinasyonun hangisi olduğunu her zaman açıkça yazar. Kombinasyon görseli henüz hiç olmayan beş renkte (Simsiyah No 18, Mint No 20, Limon Sarısı No 22, Şeftali No 23, Leylak No 24) gerçek çekimler her boyutu ayrı ayrı gösterir — renk çekimi yalnızca rengi, şekil fotoğrafı yalnızca şekli (nötr tonda, doğal uzunlukta) örnekler; bitiş bu renklerde yalnızca özet metnindedir ve bitiş düğmeleri bunu üzerinde belirtir. Kalan kombinasyonlar partiler halinde üretilmeye devam ediyor. Uzunluk ve süsler yalnızca özet metninde yer alır.</p>
+
+    <div class="controls">
+      <div class="step-block">
+        <h3><span class="n">ADIM 1</span> Renk — Şişe Rafı</h3>
+        <p class="hint">Şişeye dokun, o rengin gerçek çekimini gör. 24 renk, 4 aile.</p>
+        <div id="colorFamilies"></div>
+      </div>
+      <div class="step-block">
+        <h3><span class="n">ADIM 2</span> Şekil</h3>
+        <p class="hint">Her şekil, o şekle gerçekten sahip bir elin nötr tonda, doğal uzunluktaki fotoğrafıyla gelir — böylece fotoğraf seçtiğin renkle çelişmez.</p>
+        <div class="rail" id="shapeRail"></div>
+      </div>
+      <div class="step-block">
+        <h3><span class="n">ADIM 3</span> Uzunluk</h3>
+        <p class="hint">Seçimin tasarım özetine eklenir; görseller her zaman gerçek çekimlerdir.</p>
+        <div class="rail" id="lengthRail"></div>
+      </div>
+      <div class="step-block">
+        <h3><span class="n">ADIM 4</span> Bitiş</h3>
+        <p class="hint">Kiraz Bordo, Lavanta, Gül Beji, Karamel, Bebek Mavisi, Kum Beji, Sütlü Kahve, Fildişi, Kakao, Bebek Pembesi, Pudra Gül, Fuşya, Şarap Bordo, Mercan, Gece Mavisi, Zümrüt, Gece Moru, Antrasit ve Bitter Çikolata'da bitiş, kombinasyon görselini her seferinde değiştirir: seçtiğin kombinasyon hazırsa birebir o, değilse aynı rengin en yakın hazır kombinasyonu gösterilir ve etiketi gösterileni söyler. Kombinasyon görseli olmayan beş renkte (Simsiyah, Mint, Limon Sarısı, Şeftali, Leylak) bitiş yalnızca tasarım özetinde belirtilir — düğmeler bunu üzerinde yazar; fotoğraflar çekimdeki halleriyle görünür.</p>
+        <div class="rail" id="finishRail"></div>
+      </div>
+      <div class="step-block">
+        <h3><span class="n">ADIM 5</span> Süsler</h3>
+        <p class="hint">Birden fazlasını birlikte seçebilirsin; süsler özetinde yer alır, görsele bindirme yapılmaz.</p>
+        <div class="rail" id="addonRail"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6) FINALE -->
+<section class="finale" id="finale">
+  <p class="kicker">Son Görünüm</p>
+  <h2>Manikürün hazır</h2>
+  <div class="mini-hand finale-hand">
+    <img id="finMediaImg" src="assets/stage/n10.jpg" alt="Kiraz Bordo renginin gerçek çekimi" />
+    <video id="finMediaVideo" muted loop playsinline preload="auto" poster="assets/stage/n10.jpg" aria-hidden="true"><source src="assets/stage/n10.mp4" type="video/mp4" /></video>
+  </div>
+  <p id="finaleSummary">—</p>
+  <p class="honest-note">Kiraz Bordo, Lavanta, Gül Beji, Karamel, Bebek Mavisi, Kum Beji, Sütlü Kahve, Fildişi, Kakao, Bebek Pembesi, Pudra Gül, Fuşya, Şarap Bordo, Mercan, Gece Mavisi, Zümrüt, Gece Moru, Antrasit ve Bitter Çikolata'da yukarıdaki görsel, kombinasyonu hazırsa seçtiğin şekil + bitiş kombinasyonunun üretilmiş görselidir; hazır değilse aynı rengin en yakın üretilmiş kombinasyonudur ve laboratuvardaki etiketi gösterilen kombinasyonu yazar. Kombinasyon görseli olmayan beş renkte çekim, en son baktığın boyutu gösterir (renk ya da şekil); uzunluk ve süsler yalnızca özet metninde yer alır.</p>
+  <p>Bu kombinasyonu beğendiysen koleksiyonun diğer renklerini keşfet, ya da laboratuvara dönüp yeni bir tasarım dene.</p>
+  <div class="cta">
+    <a class="btn btn-ghost" href="#lab">Laboratuvara Dön</a>
+    <a class="btn btn-gold" href="#colorScene">Koleksiyonu Keşfet</a>
+    <a class="btn btn-ghost" href="mailto:merhaba@lumiere.example">Bize Ulaşın</a>
+  </div>
+</section>
+
+<!-- 7) NAZLICAN — tek düğme, başka hiçbir şey yok: Three.js ile canlı,
+     lub-dub atan kristal-cam 3B kalp (transmission kabuk + iç çekirdek).
+     Üzerindeki tek yazı: «Buraya Bas Nazlıcan». Basınca hazır üretilmiş
+     montaj videosu dosyası olduğu gibi oynar: gerçek tavşan çekimi,
+     kalp + alevli ok + patlama + şarkı dosyanın içine işlenmiştir. -->
+<section class="nazli" id="nazlican">
+  <div class="nazli-cta">
+    <svg class="nazli-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 18 Q 58 2 98 38" fill="none" stroke="#d9a441" stroke-width="7" stroke-linecap="round"/><polygon points="80,26 106,44 78,50" fill="#d9a441"/></svg>
+    <button class="nazli-btn" id="nazliBtn" type="button" aria-label="Buraya Bas Nazlıcan">
+      <span class="nazli-halo" aria-hidden="true"></span>
+      <canvas id="nazHeart3d" aria-hidden="true"></canvas>
+      <span class="nazli-btn-txt"><span class="ln1">Buraya Bas</span><span class="nm">Nazlıcan</span></span>
+    </button>
+  </div>
+</section>
+
+<div class="nazli-stage" id="nazliStage" role="dialog" aria-modal="true" aria-label="Nazlıcan">
+  <div class="nazli-frame" id="nazliFrame">
+    <video class="bunny" id="bunnyVideo" src="assets/nazlican-scene.mp4" poster="assets/nazlican-scene-poster.jpg" playsinline preload="auto"></video>
+  </div>
+</div>
+
+<footer>LUMIÈRE · Geçici isim — nihai marka adı yakında duyurulacak. Bu sayfa tanıtım amaçlı interaktif bir prototiptir.<br/>Açılış videosu: Coverr (ücretsiz lisans). Akış sahnesi arka planı: ad urpina / Pexels (ücretsiz lisans). Nazlıcan sahnesi hazır üretilmiş tek bir video dosyasıdır (montaj): gerçek tavşan çekimi Pexels 8434081 numaralı videodur (ücretsiz lisans) — kalp, alevli ok, patlama ve şarkı klibi (2:02–2:30 kesiti) dosyanın içine işlenmiştir, sayfa videonun üzerine canlı efekt eklemez; kalp düğmesi gerçek zamanlı bir Three.js kristal-cam modelidir (transmission + iç çekirdek).<br/>Renk Sahnesi el videoları (gerçek çekim, renkler çekimdeki haliyle, 1080p ve üzeri kaynaklardan): Kiraz Bordo — Mixkit · Gül Beji — cottonbro studio / Pexels · Karamel — Kaboompics / Pexels · Bebek Mavisi — Coverr · Lavanta — Pexels (ücretsiz lisanslar). Sahnedeki şişe gerçek zamanlı üç boyutlu bir cam modeldir; aşağıdaki renk seçimindeki küçük şişeler gerçek ürün fotoğraflarıdır. Dönüş sesi: programatik olarak üretilmiştir.<br/>Laboratuvar görselleri: her şekil (Badem, Kare, Stiletto, Tabut/Balerin, Oval, Yuvarlak) ve her renk için gerçek el çekimleri; şekil fotoğrafları nötr tonda ve doğal uzunluktadır — Kare, Oval, Yuvarlak ve renk fotoğrafları Pexels (ücretsiz lisans), Badem, Stiletto ve Tabut nötr tonlu gerçek çekimlerle yenilendi (kaynaklar sayfa yorumunda); beş ana renkte Renk Sahnesi videoları kullanılır. Laboratuvarda hiçbir görsele renk bindirmesi, maske veya sonradan boyama uygulanmaz; bitiş ve süs seçimleri yalnızca tasarım özetinde yazar. Laboratuvarda üretilmiş tam kombinasyon görselleri: Kiraz Bordo (No 10) 30/30, Lavanta (No 19) 30/30, Gül Beji (No 5) 30/30, Karamel (No 4) 23/30, Bebek Mavisi (No 21) 30/30, Kum Beji (No 1) 24/30, Sütlü Kahve (No 2) 30/30, Fildişi (No 3) 29/30, Kakao (No 6) 29/30, Bebek Pembesi (No 7) 21/30, Pudra Gül (No 8) 22/30, Fuşya (No 9) 20/30, Şarap Bordo (No 11) 21/30, Mercan (No 12) 24/30, Gece Mavisi (No 13) 29/30, Zümrüt (No 14) 26/30, Gece Moru (No 15) 24/30, Antrasit (No 16) 14/30, Bitter Çikolata (No 17) 15/30 — toplam 471/720; yalnızca şekil + bitiş + renk etiketiyle birebir doğrulanan hücreler kullanılır; hazır olmayan bir kombinasyon seçilirse aynı rengin en yakın doğrulanmış kombinasyonu gösterilir ve üzerindeki etiket gösterilen kombinasyonu yazar; kombinasyon görseli olmayan beş renkte (No 18, 20, 22, 23, 24) gerçek boyut çekimleri kullanılır ve bitiş düğmeleri "yalnızca özet" olarak işaretlenir.</footer>
+<!-- Laboratuvar fotoğraf kaynakları: şekiller — Kare 34997561, Oval 11427692, Yuvarlak 4963818 (Pexels fotoğraf kimlikleri); Badem, Stiletto ve Tabut 2026-11-25'te nötr tonlu / doğal uzunlukta gerçek çekimlerle yenilendi: Badem — paidassighnments.com "simple short nail designs" makale görseli (kısa badem, nötr bej); Stiletto — Pinterest (tsuruwabi/nails) şeffaf uçlu stiletto çekimi; Tabut — Pinterest nötr bej balerin çekimi. Renkler (Pexels fotoğraf kimlikleri) — No1 3557600, No2 34941685, No3 41062014, No6 6954960, No7 30794447, No8 939835, No9 12889178, No11 41062007, No12 11393877, No13 15149202, No14 704815, No15 27534075, No16 7795525, No17 10022068, No18 8669647, No20 9649301, No22 11124899, No23 5946318, No24 34373400. -->
+
+<script src="assets/three.min.js"></script>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var hasGsap = typeof gsap !== "undefined";
+if(hasGsap && typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
+
+/* Smooth scroll */
+var lenis = null;
+if(!reduced && typeof Lenis !== "undefined"){
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  if(hasGsap && typeof ScrollTrigger !== "undefined") lenis.on("scroll", ScrollTrigger.update);
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click", function(e){
+    var target = document.querySelector(a.getAttribute("href"));
+    if(target){ e.preventDefault(); if(lenis) lenis.scrollTo(target); else target.scrollIntoView({behavior:"smooth"}); }
+  });
+});
+
+/* Hero video: guarantee autoplay (muted + playsinline), pause off-screen, respect reduced motion */
+var heroVideo = document.getElementById("heroVideo");
+if(heroVideo){
+  heroVideo.muted = true;
+  if(reduced){
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.removeAttribute("loop");
+    heroVideo.pause();
+  } else {
+    var tryPlay = function(){ try { var p = heroVideo.play(); if(p && p.catch) p.catch(function(){}); } catch(e){} };
+    tryPlay();
+    document.addEventListener("pointerdown", tryPlay, { once:true });
+    document.addEventListener("touchstart", tryPlay, { once:true, passive:true });
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting) tryPlay(); else heroVideo.pause(); });
+      }, { threshold:.04 }).observe(heroVideo);
+    }
+  }
+}
+
+/* Hero letters */
+var brand = document.getElementById("brandName");
+brand.innerHTML = brand.textContent.split("").map(function(c){ return '<span class="ch">'+c+'</span>'; }).join("");
+if(hasGsap && !reduced){
+  gsap.to(".hero h1 .ch", { opacity:1, y:0, rotate:0, duration:.9, stagger:.07, ease:"power3.out", delay:.15 });
+  gsap.from(".hero .tagline", { opacity:0, y:24, duration:1, delay:.9, ease:"power2.out" });
+} else {
+  document.querySelectorAll(".hero h1 .ch").forEach(function(s){ s.style.opacity=1; s.style.transform="none"; });
+}
+
+/* ===== Background wash: frame sequence of a macro lacquer flow (Pexels video 7151466,
+   "Close Up of Red and White Paint" by ad urpina), scrubbed by the ritual's scroll
+   progress at low opacity behind the stage. A gentle push-in zoom plus a slow focal
+   drift across the spreading veins keep it quietly alive without competing with
+   the acts happening on the stage. ===== */
+var FRAME_COUNT = 45;
+var FRAME_START = 0;
+var canvas = document.getElementById("paintCanvas");
+var ctx = canvas.getContext("2d");
+var frameImgs = [], frameReady = [];
+var curFrame = -1, targetFrame = FRAME_START, paintP = 0;
+function frameSrc(i){ return "assets/frames/f" + String(i+1).padStart(3,"0") + ".jpg"; }
+function sizeCanvas(){
+  var sec = canvas.parentElement;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  var w = Math.max(1, sec.clientWidth), h = Math.max(1, sec.clientHeight);
+  var nw = Math.round(w * dpr), nh = Math.round(h * dpr);
+  if(canvas.width !== nw || canvas.height !== nh){ canvas.width = nw; canvas.height = nh; }
+  drawCurrent();
+}
+/* Focal path drifts slowly across the flow, following the red mass as it spreads
+   from the lower-left toward the upper-right: [progress, x, y] in source fractions. */
+var FOCAL = [[0,.44,.58],[.35,.48,.52],[.7,.52,.47],[1,.55,.44]];
+function focalAt(p){
+  for(var i = 1; i < FOCAL.length; i++){
+    if(p <= FOCAL[i][0]){
+      var a = FOCAL[i-1], b = FOCAL[i], t = (p - a[0]) / (b[0] - a[0]);
+      return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    }
+  }
+  var l = FOCAL[FOCAL.length - 1];
+  return [l[1], l[2]];
+}
+function drawCurrent(){
+  if(curFrame < 0) return;
+  var img = frameImgs[curFrame];
+  if(!img || !img.naturalWidth) return;
+  var iw = img.naturalWidth, ih = img.naturalHeight;
+  var W = canvas.width, H = canvas.height;
+  var zoom = 1.12 + paintP * 0.33;
+  var scale = Math.max(W / iw, H / ih) * zoom;
+  var dw = iw * scale, dh = ih * scale;
+  var f = focalAt(paintP);
+  var fx = iw * f[0], fy = ih * f[1];
+  var dx = W * 0.5 - fx * scale, dy = H * 0.5 - fy * scale;
+  dx = Math.min(0, Math.max(W - dw, dx));
+  dy = Math.min(0, Math.max(H - dh, dy));
+  ctx.fillStyle = "#171114";
+  ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+function drawFrame(i){
+  targetFrame = i;
+  var pick = -1;
+  if(frameReady[i]) pick = i;
+  else { for(var j = i-1; j >= 0; j--){ if(frameReady[j]){ pick = j; break; } } }
+  if(pick < 0){ for(var k = i+1; k < FRAME_COUNT; k++){ if(frameReady[k]){ pick = k; break; } } }
+  if(pick >= 0) curFrame = pick;
+  drawCurrent();
+}
+for(var fi = 0; fi < FRAME_COUNT; fi++){
+  (function(idx){
+    var im = new Image();
+    im.onload = function(){ frameReady[idx] = true; drawFrame(targetFrame); };
+    im.src = frameSrc(idx);
+    frameImgs[idx] = im; frameReady[idx] = false;
+  })(fi);
+}
+window.addEventListener("resize", sizeCanvas);
+/* The frame sequence now plays only as a faint background wash behind the ritual
+   stage; setRitual() (end of script) drives it together with the 3 acts. */
+sizeCanvas();
+if(hasGsap && typeof ScrollTrigger !== "undefined") ScrollTrigger.addEventListener("refresh", sizeCanvas);
+
+/* ===== LAB DATA ===== */
+var SHAPES = [
+  { id:"badem", name:"Badem" }, { id:"kare", name:"Kare" }, { id:"stiletto", name:"Stiletto" },
+  { id:"tabut", name:"Tabut / Balerin" }, { id:"oval", name:"Oval" }, { id:"yuvarlak", name:"Yuvarlak" }
+];
+var LENGTHS = [
+  { id:"kisa", name:"Kısa", scale:.90 }, { id:"orta", name:"Orta", scale:1 }, { id:"uzun", name:"Uzun", scale:1.05 }
+];
+var FAMILIES = [
+  { name:"Nude", colors:[
+    {n:1,name:"Kum Beji",hex:"#e3c6a8"},{n:2,name:"Sütlü Kahve",hex:"#c8a07e"},{n:3,name:"Fildişi",hex:"#efe0cd"},
+    {n:4,name:"Karamel",hex:"#b07b4f"},{n:5,name:"Gül Beji",hex:"#d9afa0"},{n:6,name:"Kakao",hex:"#7a4b32"} ]},
+  { name:"Pembe & Kırmızı", colors:[
+    {n:7,name:"Bebek Pembesi",hex:"#f6b8c6"},{n:8,name:"Pudra Gül",hex:"#e77e9b"},{n:9,name:"Fuşya",hex:"#c93a72"},
+    {n:10,name:"Kiraz Bordo",hex:"#a31630"},{n:11,name:"Şarap Bordo",hex:"#6e1423"},{n:12,name:"Mercan",hex:"#f0765b"} ]},
+  { name:"Koyu", colors:[
+    {n:13,name:"Gece Mavisi",hex:"#27355e"},{n:14,name:"Zümrüt",hex:"#0e5941"},{n:15,name:"Gece Moru",hex:"#3b1d52"},
+    {n:16,name:"Antrasit",hex:"#33333a"},{n:17,name:"Bitter Çikolata",hex:"#3e241a"},{n:18,name:"Simsiyah",hex:"#131316"} ]},
+  { name:"Pastel", colors:[
+    {n:19,name:"Lavanta",hex:"#c9b8e8"},{n:20,name:"Mint",hex:"#a9dcc2"},{n:21,name:"Bebek Mavisi",hex:"#a9cdec"},
+    {n:22,name:"Limon Sarısı",hex:"#f0df9a"},{n:23,name:"Şeftali",hex:"#fbd3b0"},{n:24,name:"Leylak",hex:"#e0bfe9"} ]}
+];
+var FINISHES = [
+  { id:"parlak", name:"Parlak" }, { id:"mat", name:"Mat" }, { id:"jelly", name:"Jelly" },
+  { id:"krom", name:"Krom" }, { id:"simli", name:"Simli" }
+];
+var ADDONS = [
+  { id:"french", name:"French" }, { id:"ombre", name:"Ombre" }, { id:"sim", name:"Sim" },
+  { id:"kalpler", name:"Kalpler" }, { id:"yildizlar", name:"Yıldızlar" }, { id:"taslar", name:"Taşlar" }
+];
+var state = { shape:"badem", length:LENGTHS[1], color:null, finish:FINISHES[0], addons:{}, view:"color", lastDim:"color" };
+FAMILIES.forEach(function(f){ f.colors.forEach(function(c){ if(c.n===10) state.color = c; }); });
+
+/* Real nail outlines measured on the photo (viewBox 1120x1560).
+   Template points (u = across, v = 0 at cuticle → -1 at tip) trace the actual nail edge. */
+var TPL = [[-0.90,-0.04],[-0.99,-0.30],[-1.00,-0.62],[-0.90,-0.84],[-0.62,-0.985],[0,-1.0],[0.62,-0.985],[0.90,-0.84],[1.00,-0.62],[0.99,-0.30],[0.90,-0.04],[0.5,0.015],[0,0.03],[-0.5,0.015]];
+function templateFor(shape){
+  var pts = TPL.map(function(p){ return [p[0], p[1]]; });
+  function set(u, v){ for(var i=0;i<pts.length;i++){ if(Math.abs(pts[i][0]-u)<0.01 && Math.abs(pts[i][1]-v.old)<0.02){ pts[i][1]=v.nu; if(v.u!==undefined) pts[i][0]=v.u; } } }
+  if(shape === "oval"){
+    pts.forEach(function(p){ if(p[1] <= -0.84) p[1] *= 0.96; });
+  } else if(shape === "kare"){
+    pts.forEach(function(p){ if(p[1] <= -0.84){ p[1] = -0.93 + (p[1]+1)*0.25; } if(Math.abs(Math.abs(p[0])-0.90)<0.01 && p[1] < -0.8) p[0] *= 1.06; });
+  } else if(shape === "yuvarlak"){
+    pts.forEach(function(p){ if(p[1] < 0) p[1] *= 0.72; });
+  } else if(shape === "tabut"){
+    pts.forEach(function(p){ if(p[1] <= -0.5) p[0] *= (1 - 0.18*(-p[1]-0.5)/0.5); if(p[1] <= -0.84) p[1] = -0.95 + (p[1]+1)*0.3; });
+  } else if(shape === "stiletto"){
+    pts.forEach(function(p){
+      if(p[0] === 0 && p[1] === -1.0) p[1] = -1.05;
+      else if(Math.abs(Math.abs(p[0])-0.62)<0.01 && p[1] < -0.9){ p[0] *= 0.65; p[1] = -1.0; }
+      else if(Math.abs(Math.abs(p[0])-0.90)<0.01 && p[1] < -0.8){ p[0] *= 0.87; p[1] = -0.88; }
+      else if(Math.abs(Math.abs(p[0])-1.0)<0.01) p[0] *= 0.95;
+    });
+  }
+  return pts;
+}
+function smoothClosedPath(pts){
+  var n = pts.length, d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+  for(var i = 0; i < n; i++){
+    var p0 = pts[(i-1+n)%n], p1 = pts[i], p2 = pts[(i+1)%n], p3 = pts[(i+2)%n];
+    var c1x = p1[0] + (p2[0]-p0[0])/6, c1y = p1[1] + (p2[1]-p0[1])/6;
+    var c2x = p2[0] - (p3[0]-p1[0])/6, c2y = p2[1] - (p3[1]-p1[1])/6;
+    d += "C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+  }
+  return d + "Z";
+}
+function nailPath(shape, w, h){
+  var pts = templateFor(shape).map(function(p){ return [p[0]*(w/2)*0.97, p[1]*h]; });
+  return smoothClosedPath(pts);
+}
+/* thumb, pinky, ring, middle, index — cx, cuticle baseY, width, natural height, tilt (measured on the photo) */
+var NAILS = [
+  { cx:176, y:740, w:40, h:126, r:-9 },
+  { cx:920, y:522, w:68, h:86, r:3 },
+  { cx:752, y:284, w:90, h:102, r:1 },
+  { cx:604, y:186, w:96, h:106, r:0 },
+  { cx:423, y:250, w:92, h:98, r:-1 }
+];
+var SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs){ var e = document.createElementNS(SVGNS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+/* ===== LAB MEDIA: real photos and videos only — NO overlays, NO masks,
+   NO recoloring. HONEST DISPLAY RULE: one medium can only ever show ONE
+   dimension truthfully, so the main card always shows the dimension the
+   user touched LAST, labeled as showing that dimension only, and a small
+   labeled thumbnail beside it shows the OTHER dimension's real medium:
+   - picking a color shows that color's real medium: the verified Color
+     Stage video for the five hero shades, a real hand photo whose nails
+     were photographed in (the closest match to) that shade for every
+     other shelf color;
+   - picking a shape shows a real hand photo whose nails truly are that
+     shape, photographed in a NEUTRAL tone (nude / clear / pale pink /
+     French) at a natural, moderate length, so the shape photo never
+     fights the chosen color — each one visually verified against its
+     shape name, its neutral tone and its moderate length before shipping.
+   No label ever claims a medium shows shape + color + length + finish
+   combined. Finish, length and add-ons never touch the picture — they
+   are design choices that live in the text summary only. ===== */
+var SHAPE_MEDIA = {
+  badem:"assets/lab/shape-badem.jpg", kare:"assets/lab/shape-kare.jpg",
+  stiletto:"assets/lab/shape-stiletto.jpg", tabut:"assets/lab/shape-tabut.jpg",
+  oval:"assets/lab/shape-oval.jpg", yuvarlak:"assets/lab/shape-yuvarlak.jpg"
+};
+function colorMedia(c){
+  if(c.n === 10 || c.n === 5 || c.n === 4 || c.n === 21 || c.n === 19){
+    return { type:"video", src:"assets/stage/n" + c.n + ".mp4", poster:"assets/stage/n" + c.n + ".jpg" };
+  }
+  return { type:"img", src:"assets/lab/color-n" + c.n + ".jpg" };
+}
+/* ===== GENERATED COMBINATION MATRIX (extensible): colorNo -> shapeId ->
+   finishId -> image. Batch 1 (trial): Kiraz Bordo No 10 — all 6 shapes ×
+   all 5 finishes = 30 photorealistic generated images of ONE consistent
+   hand (same skin tone, same open back-of-hand pose, same warm linen
+   background and warm lighting, medium length fixed); only shape and
+   finish vary. When a combination exists here it takes precedence over
+   the per-dimension real media, and it is labeled exactly as what it is:
+   a generated image of that exact color + shape + finish. The lookup is
+   per-cell: a color/shape/finish with no entry falls back to the NEAREST
+   produced cell of the same color (see comboMedia), labeled with the
+   combination it actually shows; only a color with no cells at all falls
+   back to the per-dimension real media. Batch 2 added Lavanta No 19 (23/30 cells)
+   and Gül Beji No 5 (14/30 cells) — only cells that passed visual QC
+   against their shape + finish label are wired; the first Karamel No 4
+   and Bebek Mavisi No 21 sheets failed QC outright (macro single-nail
+   framing / broken 7x4 grid) and were rejected whole. Batch 3
+   regenerated those two sheets and added Kum Beji No 1 and Sütlü Kahve
+   No 2: No 4 wired 16/30, No 21 wired 18/30, No 1 wired 15/30, No 2
+   wired 19/30 — again only cells verified on a labeled contact sheet
+   against their shape + finish + color. Batch 4 used targeted
+   supplementary sheets for the exact missing cells of No 19 (all 7
+   filled -> 30/30) and No 5 (14 of 16 filled -> 28/30; its oval chrome
+   cell again came out non-metallic and its stiletto matte cell drifted
+   to almond, both rejected) and produced the next two shelf colors in
+   rack order, Fildişi No 3 (27/30; stiletto matte drifted to almond,
+   coffin jelly drifted to oval, almond chrome came out plain silver —
+   all rejected) and Kakao No 6 (29/30; only square chrome rejected —
+   two nails plain silver in a bronze cell). Batch 5 produced the next
+   two shelf colors, Bebek Pembesi No 7 (11/30) and Pudra Gül No 8
+   (22/30), filled the last gaps of No 5 and No 2 from targeted
+   supplementary sheets (both now complete at 30/30) and two of No 3's
+   three gaps (29/30); the No 3 almond chrome and No 6 square chrome
+   cells were rejected yet again — both came back mixed, with plain
+   ivory / glossy cream nails inside the metallic cell. Batch 6
+   regenerated the structurally broken Bebek Pembesi No 7 sheet under
+   an exact-lattice brief (it arrived 8 columns wide, so its cells
+   were wired by content and the chrome wiring was corrected after a
+   labeled re-inspection of the final crops: No 7 now 21/30) and
+   produced the next two shelf colors in rack order, Fuşya No 9
+   (20/30) and Şarap Bordo No 11 (21/30; its sheet arrived 7 columns
+   wide with columns that do not hold one shape, wired by content).
+   Batch 7 produced the next two shelf colors in rack order, Mercan
+   No 12 (24/30; its chrome row came out plain silver on five shapes
+   — only the coral-metallic almond cell is wired — and its coffin
+   glitter cell rendered a stiletto point, rejected on the final-crop
+   re-inspection) and Gece Mavisi No 13 (19/30; the whole round
+   column renders medium oval and its coffin glossy/glitter cells
+   render pointed — all rejected; almond and square chrome mix plain
+   silver nails with blue ones — rejected), plus targeted
+   supplementary sheets for the two largest documented gaps: Kum Beji
+   No 1 filled 9 of its 15 missing cells (24/30; its coffin jelly
+   cell drifted pointed, its coffin/oval/round chrome cells came out
+   satin or natural instead of champagne metal, its stiletto matte
+   cell drifted to almond and its coffin glossy cell rendered
+   metallic — all rejected) and Karamel No 4 filled 7 of its 14
+   missing cells (23/30; the jelly row's square/pointed columns were
+   swapped in character, so the pointed cell is wired by content as
+   stiletto jelly and the square one left unused; its coffin and oval
+   chrome cells are not bronze metal, its round glossy cell is square
+   and its round glitter cell is square — all rejected). Batch 8
+   ran the targeted supplementary sheet for Bebek Mavisi No 21's 12
+   missing cells first: the jelly cells came out clearly sky-blue
+   tinted and translucent on four shapes and the chrome cells true
+   blue metal on three (25/30; the almond chrome cell's thumb rendered
+   translucent jelly — a mixed cell, rejected; the coffin chrome cell
+   mixed a jelly pinky, the round chrome cell rendered medium oval
+   and no coffin or round jelly cell exists). Batch 8 also produced
+   the next two shelf colors in rack order, Zümrüt No 14 (12/30; its
+   chrome row came out plain silver on every shape, its jelly row
+   untinted clear except the green-tinted stiletto and coffin cells,
+   and its matte row held only almond and square — all rejected) and
+   Gece Moru No 15 (24/30 from a single-nail macro sheet; its almond
+   jelly cell came out untinted clear, no true short-round cell
+   exists in its glossy, matte or jelly rows and its square glitter
+   and almond chrome cells never rendered — all left unwired), plus a
+   targeted supplementary sheet for Gece Mavisi No 13's 11 missing
+   cells, which filled 10 (29/30; the coffin glitter candidate
+   rendered pointed and was rejected on the final crops). Every cell
+   of batch 8 was verified twice: on the labeled sheet and again on
+   the labeled final crops. Batch 9 produced the next two shelf
+   colors in rack order, Antrasit No 16 (14/30; its matte row
+   rendered grotesque oversized slabs on five shapes — only the
+   normal-proportioned round matte cell is wired — and its chrome
+   row deformed into metal tubes or mixed clear/metal cells, rejected
+   whole; the glossy row held no square or coffin cell and its oval
+   cell pointed to almond, the glitter row's square cell was almond
+   and its round cell medium oval — all rejected; the sheet's squat
+   6x5 panels were center-sliced to portrait, so No 16 crops are
+   three-finger close framing) and Bitter Çikolata No 17 (15/30; its
+   sheet arrived as an irregular 7x6 mosaic of hand panels, loose
+   press-on tips and color-swatch tiles — wired by content only from
+   hand panels: the glossy row completed all six shapes, jelly wired
+   for almond/stiletto/coffin/round, chrome only for almond — the
+   square chrome candidate mixed rounded tips and the remaining
+   chrome panels were plain silver — and glitter for almond plus
+   three single-nail macro cells in the No 15 style; no matte hand
+   panel exists anywhere on the sheet, so the whole matte finish
+   stays unwired). Batch 9 also ran the targeted supplementary sheet
+   for Zümrüt No 14's 18 missing cells, briefed hard on emerald-GREEN
+   metallic chrome and green-tinted jelly: it filled 14 (26/30 — the
+   whole chrome row came out green metal on all six shapes, jelly
+   wired for almond/square/oval, matte for stiletto/coffin and
+   glitter for stiletto/coffin/round; rejected: square glitter — its
+   pinky rendered plain matte green — oval matte — its thumb
+   rendered glitter inside a matte cell — and no round jelly or
+   round matte cell was delivered, the round jelly position rendered
+   glitter instead), and the targeted supplementary sheet for Bebek
+   Mavisi No 21's last 5 missing cells, which filled all five
+   (almond chrome blue metal on every nail, coffin jelly clearly
+   blue-tinted, coffin chrome blue metal, round jelly short and
+   blue-tinted, round chrome short blue metal) — No 21 is now
+   COMPLETE at 30/30. Every cell of batch 9 was verified twice: on
+   the labeled sheet and again on the labeled final crops.
+   Total wired: 471 of 720.
+   Every other color keeps the real per-dimension media until its own
+   batch lands. ===== */
+var COMBO_MEDIA = {
+  10: {
+    badem:    { parlak:"assets/lab/gen/n10-badem-parlak.jpg",    mat:"assets/lab/gen/n10-badem-mat.jpg",    jelly:"assets/lab/gen/n10-badem-jelly.jpg",    krom:"assets/lab/gen/n10-badem-krom.jpg",    simli:"assets/lab/gen/n10-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n10-kare-parlak.jpg",     mat:"assets/lab/gen/n10-kare-mat.jpg",     jelly:"assets/lab/gen/n10-kare-jelly.jpg",     krom:"assets/lab/gen/n10-kare-krom.jpg",     simli:"assets/lab/gen/n10-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n10-stiletto-parlak.jpg", mat:"assets/lab/gen/n10-stiletto-mat.jpg", jelly:"assets/lab/gen/n10-stiletto-jelly.jpg", krom:"assets/lab/gen/n10-stiletto-krom.jpg", simli:"assets/lab/gen/n10-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n10-tabut-parlak.jpg",    mat:"assets/lab/gen/n10-tabut-mat.jpg",    jelly:"assets/lab/gen/n10-tabut-jelly.jpg",    krom:"assets/lab/gen/n10-tabut-krom.jpg",    simli:"assets/lab/gen/n10-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n10-oval-parlak.jpg",     mat:"assets/lab/gen/n10-oval-mat.jpg",     jelly:"assets/lab/gen/n10-oval-jelly.jpg",     krom:"assets/lab/gen/n10-oval-krom.jpg",     simli:"assets/lab/gen/n10-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n10-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n10-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n10-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n10-yuvarlak-krom.jpg", simli:"assets/lab/gen/n10-yuvarlak-simli.jpg" }
+  },
+  /* Lavanta No 19 — COMPLETE 30/30. Batch 2 wired 23 cells (jelly only
+     almond + square carried the lavender tint; chrome only almond +
+     square + oval came out violet-metallic). Batch 4 filled the exact
+     7 missing cells from a targeted supplementary sheet whose jelly
+     cells all carried the lavender tint and whose chrome cells came
+     out violet-metallic (only the spare almond chrome cell on that
+     sheet drifted to plain silver — it was not needed and not wired). */
+  19: {
+    badem:    { parlak:"assets/lab/gen/n19-badem-parlak.jpg",    mat:"assets/lab/gen/n19-badem-mat.jpg",    jelly:"assets/lab/gen/n19-badem-jelly.jpg",    krom:"assets/lab/gen/n19-badem-krom.jpg",    simli:"assets/lab/gen/n19-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n19-kare-parlak.jpg",     mat:"assets/lab/gen/n19-kare-mat.jpg",     jelly:"assets/lab/gen/n19-kare-jelly.jpg",     krom:"assets/lab/gen/n19-kare-krom.jpg",     simli:"assets/lab/gen/n19-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n19-stiletto-parlak.jpg", mat:"assets/lab/gen/n19-stiletto-mat.jpg", jelly:"assets/lab/gen/n19-stiletto-jelly.jpg", krom:"assets/lab/gen/n19-stiletto-krom.jpg", simli:"assets/lab/gen/n19-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n19-tabut-parlak.jpg",    mat:"assets/lab/gen/n19-tabut-mat.jpg",    jelly:"assets/lab/gen/n19-tabut-jelly.jpg",    krom:"assets/lab/gen/n19-tabut-krom.jpg",    simli:"assets/lab/gen/n19-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n19-oval-parlak.jpg",     mat:"assets/lab/gen/n19-oval-mat.jpg",     jelly:"assets/lab/gen/n19-oval-jelly.jpg",     krom:"assets/lab/gen/n19-oval-krom.jpg",     simli:"assets/lab/gen/n19-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n19-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n19-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n19-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n19-yuvarlak-krom.jpg", simli:"assets/lab/gen/n19-yuvarlak-simli.jpg" }
+  },
+  /* Gül Beji No 5 — COMPLETE 30/30. Batch 2 wired 14 cells (the first
+     sheet's matte row drifted off-shape for almond/stiletto/coffin,
+     its jelly row came out near-clear and its chrome row silver).
+     Batch 4 filled 14 of the 16 missing cells from a targeted
+     supplementary sheet (the oval chrome cell again rendered plain
+     translucent and the stiletto matte cell drifted to almond — both
+     rejected there). Batch 5's supplementary sheet finally filled
+     both: oval chrome came out true rose-gold metallic and the
+     stiletto matte cell held a real point. */
+  5: {
+    badem:    { parlak:"assets/lab/gen/n5-badem-parlak.jpg",    mat:"assets/lab/gen/n5-badem-mat.jpg",    jelly:"assets/lab/gen/n5-badem-jelly.jpg",    krom:"assets/lab/gen/n5-badem-krom.jpg",    simli:"assets/lab/gen/n5-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n5-kare-parlak.jpg",     mat:"assets/lab/gen/n5-kare-mat.jpg",     jelly:"assets/lab/gen/n5-kare-jelly.jpg",     krom:"assets/lab/gen/n5-kare-krom.jpg",     simli:"assets/lab/gen/n5-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n5-stiletto-parlak.jpg", mat:"assets/lab/gen/n5-stiletto-mat.jpg", jelly:"assets/lab/gen/n5-stiletto-jelly.jpg", krom:"assets/lab/gen/n5-stiletto-krom.jpg", simli:"assets/lab/gen/n5-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n5-tabut-parlak.jpg",    mat:"assets/lab/gen/n5-tabut-mat.jpg",    jelly:"assets/lab/gen/n5-tabut-jelly.jpg",    krom:"assets/lab/gen/n5-tabut-krom.jpg",    simli:"assets/lab/gen/n5-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n5-oval-parlak.jpg",     mat:"assets/lab/gen/n5-oval-mat.jpg",     jelly:"assets/lab/gen/n5-oval-jelly.jpg",     krom:"assets/lab/gen/n5-oval-krom.jpg",     simli:"assets/lab/gen/n5-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n5-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n5-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n5-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n5-yuvarlak-krom.jpg", simli:"assets/lab/gen/n5-yuvarlak-simli.jpg" }
+  },
+  /* Karamel No 4 — 23 of 30. Batch 3 wired 16 cells from the
+     regenerated sheet (the jelly row came out water-clear with no
+     caramel tint and the chrome row plain silver except the bronze
+     almond cell; the round column's crops were mis-framed). Batch 7's
+     supplementary sheet filled 7 of the 14 missing cells: the jelly
+     row carried a true caramel tint (almond, square, oval wired from
+     their columns; the pointed fourth column is wired by content as
+     stiletto jelly and the flat third column left unused as a square
+     duplicate), the chrome row's square and stiletto cells came out
+     bronze-caramel metallic, and the mixed row's round matte cell
+     held short and round. Rejected there: coffin jelly (pointed),
+     coffin chrome (pointed), oval chrome (glossy translucent, not
+     metal), round chrome (square drift), round glossy (square) and
+     round glitter (square). Still missing: tabut-jelly, tabut-krom,
+     oval-krom, yuvarlak-parlak, yuvarlak-jelly, yuvarlak-krom,
+     yuvarlak-simli. */
+  4: {
+    badem:    { parlak:"assets/lab/gen/n4-badem-parlak.jpg",    mat:"assets/lab/gen/n4-badem-mat.jpg",    jelly:"assets/lab/gen/n4-badem-jelly.jpg",    krom:"assets/lab/gen/n4-badem-krom.jpg",    simli:"assets/lab/gen/n4-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n4-kare-parlak.jpg",     mat:"assets/lab/gen/n4-kare-mat.jpg",     jelly:"assets/lab/gen/n4-kare-jelly.jpg",     krom:"assets/lab/gen/n4-kare-krom.jpg",     simli:"assets/lab/gen/n4-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n4-stiletto-parlak.jpg", mat:"assets/lab/gen/n4-stiletto-mat.jpg", jelly:"assets/lab/gen/n4-stiletto-jelly.jpg", krom:"assets/lab/gen/n4-stiletto-krom.jpg", simli:"assets/lab/gen/n4-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n4-tabut-parlak.jpg",    mat:"assets/lab/gen/n4-tabut-mat.jpg",    simli:"assets/lab/gen/n4-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n4-oval-parlak.jpg",     mat:"assets/lab/gen/n4-oval-mat.jpg",     jelly:"assets/lab/gen/n4-oval-jelly.jpg",     simli:"assets/lab/gen/n4-oval-simli.jpg" },
+    yuvarlak: { mat:"assets/lab/gen/n4-yuvarlak-mat.jpg" }
+  },
+  /* Bebek Mavisi No 21 — COMPLETE 30/30. Batch 3 wired 18 cells from
+     the regenerated sheet (its collapsed jelly/chrome band came out
+     plain silver and untinted clear, so no jelly or chrome cells
+     were wired; parlak, mat and simli rows were clean and
+     shape-true). Batch 8's targeted supplementary sheet — briefed
+     hard on tinted sky-blue jelly and blue-metal chrome — filled 7
+     of the 12 missing cells: jelly wired for almond, square,
+     stiletto and oval (all clearly blue-tinted and translucent) and
+     chrome for square, stiletto and oval (true blue metal on every
+     nail). Rejected there: almond chrome (its thumb rendered
+     translucent jelly — a mixed cell), coffin chrome (jelly pinky
+     inside a metal cell), round chrome (medium oval, never short
+     and round); no coffin or round jelly cell existed on that sheet.
+     Batch 9's second supplementary sheet filled the last five:
+     almond chrome came out blue metal on every nail including the
+     thumb, coffin jelly clearly blue-tinted with flat tips held,
+     coffin chrome blue metal, round jelly short and blue-tinted,
+     round chrome short blue metal. */
+  21: {
+    badem:    { parlak:"assets/lab/gen/n21-badem-parlak.jpg",    mat:"assets/lab/gen/n21-badem-mat.jpg",    jelly:"assets/lab/gen/n21-badem-jelly.jpg",    krom:"assets/lab/gen/n21-badem-krom.jpg",    simli:"assets/lab/gen/n21-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n21-kare-parlak.jpg",     mat:"assets/lab/gen/n21-kare-mat.jpg",     jelly:"assets/lab/gen/n21-kare-jelly.jpg",     krom:"assets/lab/gen/n21-kare-krom.jpg",     simli:"assets/lab/gen/n21-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n21-stiletto-parlak.jpg", mat:"assets/lab/gen/n21-stiletto-mat.jpg", jelly:"assets/lab/gen/n21-stiletto-jelly.jpg", krom:"assets/lab/gen/n21-stiletto-krom.jpg", simli:"assets/lab/gen/n21-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n21-tabut-parlak.jpg",    mat:"assets/lab/gen/n21-tabut-mat.jpg",    jelly:"assets/lab/gen/n21-tabut-jelly.jpg",    krom:"assets/lab/gen/n21-tabut-krom.jpg",    simli:"assets/lab/gen/n21-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n21-oval-parlak.jpg",     mat:"assets/lab/gen/n21-oval-mat.jpg",     jelly:"assets/lab/gen/n21-oval-jelly.jpg",     krom:"assets/lab/gen/n21-oval-krom.jpg",     simli:"assets/lab/gen/n21-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n21-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n21-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n21-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n21-yuvarlak-krom.jpg", simli:"assets/lab/gen/n21-yuvarlak-simli.jpg" }
+  },
+  /* Kum Beji No 1 — 24 of 30. Batch 3 wired 15 cells (the parlak
+     row's coffin cell came out pointed, the matte row's
+     square/stiletto/coffin cells drifted clear or mixed, the jelly
+     content was untinted clear and the chrome content plain silver
+     except one champagne-metallic stiletto cell). Batch 7's targeted
+     supplementary sheet filled 9 of the 15 missing cells: the jelly
+     row carried a pale but real sandy-beige tint on five shapes, the
+     chrome row came out champagne-beige metallic on almond, square
+     and stiletto, and the mixed row delivered a true square matte
+     and a flat-tipped coffin matte. Rejected there: coffin jelly
+     (drifted pointed), coffin/oval/round chrome (satin beige or
+     near-natural instead of metal), stiletto matte (drifted to
+     almond) and the mixed row's coffin glossy cell (rendered metallic
+     gold, not glossy beige). Still missing: stiletto-mat,
+     tabut-parlak, tabut-jelly, tabut-krom, oval-krom, yuvarlak-krom. */
+  1: {
+    badem:    { parlak:"assets/lab/gen/n1-badem-parlak.jpg",    mat:"assets/lab/gen/n1-badem-mat.jpg",    jelly:"assets/lab/gen/n1-badem-jelly.jpg",    krom:"assets/lab/gen/n1-badem-krom.jpg",    simli:"assets/lab/gen/n1-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n1-kare-parlak.jpg",     mat:"assets/lab/gen/n1-kare-mat.jpg",     jelly:"assets/lab/gen/n1-kare-jelly.jpg",     krom:"assets/lab/gen/n1-kare-krom.jpg",     simli:"assets/lab/gen/n1-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n1-stiletto-parlak.jpg", jelly:"assets/lab/gen/n1-stiletto-jelly.jpg", krom:"assets/lab/gen/n1-stiletto-krom.jpg", simli:"assets/lab/gen/n1-stiletto-simli.jpg" },
+    tabut:    { mat:"assets/lab/gen/n1-tabut-mat.jpg",    simli:"assets/lab/gen/n1-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n1-oval-parlak.jpg",     mat:"assets/lab/gen/n1-oval-mat.jpg",     jelly:"assets/lab/gen/n1-oval-jelly.jpg",     simli:"assets/lab/gen/n1-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n1-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n1-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n1-yuvarlak-jelly.jpg", simli:"assets/lab/gen/n1-yuvarlak-simli.jpg" }
+  },
+  /* Sütlü Kahve No 2 — COMPLETE 30/30. Batch 3 wired 19 cells (the
+     parlak row barely differentiated shapes — square came out almond,
+     rejected; the round column's crop actually shows a true glossy
+     coffin hand and is wired by content as tabut-parlak; the matte
+     row's stiletto cell came out square, the jelly row was untinted
+     clear and the chrome row's almond cell plain silver — all
+     rejected). Batch 5's targeted supplementary sheet filled all 11
+     missing cells in one pass: the jelly cells carried a milky-coffee
+     tint, the chrome cells came out bronze-coffee metallic on every
+     nail, and the square glossy / stiletto matte cells held their
+     shapes. (The sheet's spare oval chrome cell duplicates the batch 3
+     one and is not wired.) */
+  2: {
+    badem:    { parlak:"assets/lab/gen/n2-badem-parlak.jpg",    mat:"assets/lab/gen/n2-badem-mat.jpg",    jelly:"assets/lab/gen/n2-badem-jelly.jpg",    krom:"assets/lab/gen/n2-badem-krom.jpg",    simli:"assets/lab/gen/n2-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n2-kare-parlak.jpg",     mat:"assets/lab/gen/n2-kare-mat.jpg",     jelly:"assets/lab/gen/n2-kare-jelly.jpg",     krom:"assets/lab/gen/n2-kare-krom.jpg",     simli:"assets/lab/gen/n2-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n2-stiletto-parlak.jpg", mat:"assets/lab/gen/n2-stiletto-mat.jpg", jelly:"assets/lab/gen/n2-stiletto-jelly.jpg", krom:"assets/lab/gen/n2-stiletto-krom.jpg", simli:"assets/lab/gen/n2-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n2-tabut-parlak.jpg",    mat:"assets/lab/gen/n2-tabut-mat.jpg",    jelly:"assets/lab/gen/n2-tabut-jelly.jpg",    krom:"assets/lab/gen/n2-tabut-krom.jpg",    simli:"assets/lab/gen/n2-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n2-oval-parlak.jpg",     mat:"assets/lab/gen/n2-oval-mat.jpg",     jelly:"assets/lab/gen/n2-oval-jelly.jpg",     krom:"assets/lab/gen/n2-oval-krom.jpg",     simli:"assets/lab/gen/n2-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n2-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n2-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n2-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n2-yuvarlak-krom.jpg", simli:"assets/lab/gen/n2-yuvarlak-simli.jpg" }
+  },
+  /* Batch 4 (2026-11-25): Fildişi No 3 — 27 of 30 cells passed visual
+     QC. The jelly row carried a milky ivory tint on five shapes (the
+     coffin jelly cell's tips drifted oval — rejected), the chrome row
+     came out warm pearl/champagne metallic except the almond cell,
+     which rendered plain silver with a grey cast over the fingers
+     (rejected), and the matte row's stiletto cell drifted to almond
+     (rejected). This sheet's framing is fingers-close, so its crops
+     are tighter and softer than the full-hand batches. Batch 5's
+     supplementary sheet filled stiletto-mat (a true sharp matte
+     point) and tabut-jelly (milky tint, flat tips held) — 29 of 30.
+     Only badem-krom remains: the supplementary cell came back mixed,
+     with the index and thumb nails plain ivory inside a yellow-gold
+     cell (rejected). */
+  3: {
+    badem:    { parlak:"assets/lab/gen/n3-badem-parlak.jpg",    mat:"assets/lab/gen/n3-badem-mat.jpg",    jelly:"assets/lab/gen/n3-badem-jelly.jpg",    simli:"assets/lab/gen/n3-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n3-kare-parlak.jpg",     mat:"assets/lab/gen/n3-kare-mat.jpg",     jelly:"assets/lab/gen/n3-kare-jelly.jpg",     krom:"assets/lab/gen/n3-kare-krom.jpg",     simli:"assets/lab/gen/n3-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n3-stiletto-parlak.jpg", mat:"assets/lab/gen/n3-stiletto-mat.jpg", jelly:"assets/lab/gen/n3-stiletto-jelly.jpg", krom:"assets/lab/gen/n3-stiletto-krom.jpg", simli:"assets/lab/gen/n3-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n3-tabut-parlak.jpg",    mat:"assets/lab/gen/n3-tabut-mat.jpg",    jelly:"assets/lab/gen/n3-tabut-jelly.jpg",    krom:"assets/lab/gen/n3-tabut-krom.jpg",    simli:"assets/lab/gen/n3-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n3-oval-parlak.jpg",     mat:"assets/lab/gen/n3-oval-mat.jpg",     jelly:"assets/lab/gen/n3-oval-jelly.jpg",     krom:"assets/lab/gen/n3-oval-krom.jpg",     simli:"assets/lab/gen/n3-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n3-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n3-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n3-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n3-yuvarlak-krom.jpg", simli:"assets/lab/gen/n3-yuvarlak-simli.jpg" }
+  },
+  /* Batch 4 (2026-11-25): Kakao No 6 — 29 of 30 cells passed visual
+     QC, the cleanest sheet so far: matte and glossy rows fully
+     shape-true, the jelly row carried a visible cocoa-brown tint
+     (gradient toward the tips), the glitter row dense on all shapes,
+     and the chrome row bronze-brown metallic — except the square
+     chrome cell, where two nails rendered plain silver (rejected).
+     Same fingers-close framing as the No 3 sheet. Batch 5 retried
+     kare-krom on the supplementary sheet: the square shape held and
+     two nails came out bronze metallic, but the index and pinky
+     rendered glossy cream instead of chrome — mixed cell, rejected
+     again; still 29 of 30. */
+  6: {
+    badem:    { parlak:"assets/lab/gen/n6-badem-parlak.jpg",    mat:"assets/lab/gen/n6-badem-mat.jpg",    jelly:"assets/lab/gen/n6-badem-jelly.jpg",    krom:"assets/lab/gen/n6-badem-krom.jpg",    simli:"assets/lab/gen/n6-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n6-kare-parlak.jpg",     mat:"assets/lab/gen/n6-kare-mat.jpg",     jelly:"assets/lab/gen/n6-kare-jelly.jpg",     simli:"assets/lab/gen/n6-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n6-stiletto-parlak.jpg", mat:"assets/lab/gen/n6-stiletto-mat.jpg", jelly:"assets/lab/gen/n6-stiletto-jelly.jpg", krom:"assets/lab/gen/n6-stiletto-krom.jpg", simli:"assets/lab/gen/n6-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n6-tabut-parlak.jpg",    mat:"assets/lab/gen/n6-tabut-mat.jpg",    jelly:"assets/lab/gen/n6-tabut-jelly.jpg",    krom:"assets/lab/gen/n6-tabut-krom.jpg",    simli:"assets/lab/gen/n6-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n6-oval-parlak.jpg",     mat:"assets/lab/gen/n6-oval-mat.jpg",     jelly:"assets/lab/gen/n6-oval-jelly.jpg",     krom:"assets/lab/gen/n6-oval-krom.jpg",     simli:"assets/lab/gen/n6-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n6-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n6-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n6-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n6-yuvarlak-krom.jpg", simli:"assets/lab/gen/n6-yuvarlak-simli.jpg" }
+  },
+  /* Bebek Pembesi No 7 — 21 of 30. Batch 5 wired 11 cells from a
+     structurally broken first sheet (six horizontal bands instead of
+     five rows; its jelly row arrived split across fragment bands and
+     its chrome band mixed plain silver with pink metal in every cell).
+     Batch 6 regenerated the sheet under a brief demanding an exact
+     5-row x 6-column lattice; it arrived as 8 columns x 5 rows, so
+     every cell was wired by its own content from a labeled contact
+     sheet, and the final crops were re-inspected — that second pass
+     caught the chrome row's columns sitting one shape off from their
+     grid positions and the wiring was corrected to match the crops
+     (almond chrome from col 3, square from col 2, stiletto from
+     col 7, coffin from col 4; the mixed col 6 chrome crop was dropped
+     and no true oval chrome cell exists). The new matte row rendered
+     one undifferentiated oval in all eight columns (only oval-mat
+     wired), the new jelly row carries a real baby-pink tint fading
+     toward the tips (five shapes wired; no stiletto jelly cell), and
+     the new glitter row is almond/oval only, so square and round
+     glitter keep the batch 5 state (absent). Still missing: kare-mat,
+     stiletto-mat, tabut-mat, yuvarlak-mat, stiletto-jelly, oval-krom,
+     yuvarlak-krom, kare-simli, yuvarlak-simli. */
+  7: {
+    badem:    { parlak:"assets/lab/gen/n7-badem-parlak.jpg",    mat:"assets/lab/gen/n7-badem-mat.jpg",    jelly:"assets/lab/gen/n7-badem-jelly.jpg",    krom:"assets/lab/gen/n7-badem-krom.jpg",    simli:"assets/lab/gen/n7-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n7-kare-parlak.jpg",     jelly:"assets/lab/gen/n7-kare-jelly.jpg",     krom:"assets/lab/gen/n7-kare-krom.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n7-stiletto-parlak.jpg", krom:"assets/lab/gen/n7-stiletto-krom.jpg", simli:"assets/lab/gen/n7-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n7-tabut-parlak.jpg",    jelly:"assets/lab/gen/n7-tabut-jelly.jpg",    krom:"assets/lab/gen/n7-tabut-krom.jpg",    simli:"assets/lab/gen/n7-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n7-oval-parlak.jpg",     mat:"assets/lab/gen/n7-oval-mat.jpg",     jelly:"assets/lab/gen/n7-oval-jelly.jpg",     simli:"assets/lab/gen/n7-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n7-yuvarlak-parlak.jpg", jelly:"assets/lab/gen/n7-yuvarlak-jelly.jpg" }
+  },
+  /* Batch 6 (2026-11-25): Fuşya No 9 — 20 of 30 cells wired from a
+     clean 6x5 sheet (same oversized-centre-nail proportion quirk as
+     the No 8 sheet; shape, finish and color read true per cell).
+     Glossy, matte and glitter rows wired for five shapes; the whole
+     round column was rejected — it renders medium oval, never short
+     and round. Jelly wired for almond/square/coffin/oval (the
+     stiletto jelly cell's side nails came out opaque matte — a mixed
+     cell, rejected). Chrome wired for almond only: the square,
+     coffin, oval and round chrome cells mix plain-silver nails with
+     fuchsia-metal ones, and the stiletto chrome cell is plain silver
+     outright (all rejected). */
+  9: {
+    badem:    { parlak:"assets/lab/gen/n9-badem-parlak.jpg",    mat:"assets/lab/gen/n9-badem-mat.jpg",    jelly:"assets/lab/gen/n9-badem-jelly.jpg",    krom:"assets/lab/gen/n9-badem-krom.jpg",    simli:"assets/lab/gen/n9-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n9-kare-parlak.jpg",     mat:"assets/lab/gen/n9-kare-mat.jpg",     jelly:"assets/lab/gen/n9-kare-jelly.jpg",     simli:"assets/lab/gen/n9-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n9-stiletto-parlak.jpg", mat:"assets/lab/gen/n9-stiletto-mat.jpg", simli:"assets/lab/gen/n9-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n9-tabut-parlak.jpg",    mat:"assets/lab/gen/n9-tabut-mat.jpg",    jelly:"assets/lab/gen/n9-tabut-jelly.jpg",    simli:"assets/lab/gen/n9-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n9-oval-parlak.jpg",     mat:"assets/lab/gen/n9-oval-mat.jpg",     jelly:"assets/lab/gen/n9-oval-jelly.jpg",     simli:"assets/lab/gen/n9-oval-simli.jpg" }
+  },
+  /* Batch 6 (2026-11-25): Şarap Bordo No 11 — 21 of 30 cells wired.
+     The sheet arrived as 7 columns x 5 rows and its columns do not
+     hold one shape across rows, so every cell was wired by its own
+     content from a labeled contact sheet and the final crops were
+     re-inspected. The jelly row carries a true translucent wine tint
+     on five shapes (no flat-tipped coffin jelly cell exists). The
+     chrome row is burgundy-metallic only in its first three columns
+     — almond and oval wired; columns 4-7 are plain silver or mixed
+     (all rejected). Square and coffin exist only in the matte row
+     (and square in jelly), so kare/tabut parlak and simli stay
+     unwired; duplicate almond/oval columns were left unused. */
+  11: {
+    badem:    { parlak:"assets/lab/gen/n11-badem-parlak.jpg",    mat:"assets/lab/gen/n11-badem-mat.jpg",    jelly:"assets/lab/gen/n11-badem-jelly.jpg",    krom:"assets/lab/gen/n11-badem-krom.jpg",    simli:"assets/lab/gen/n11-badem-simli.jpg" },
+    kare:     { mat:"assets/lab/gen/n11-kare-mat.jpg",     jelly:"assets/lab/gen/n11-kare-jelly.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n11-stiletto-parlak.jpg", mat:"assets/lab/gen/n11-stiletto-mat.jpg", jelly:"assets/lab/gen/n11-stiletto-jelly.jpg", simli:"assets/lab/gen/n11-stiletto-simli.jpg" },
+    tabut:    { mat:"assets/lab/gen/n11-tabut-mat.jpg" },
+    oval:     { parlak:"assets/lab/gen/n11-oval-parlak.jpg",     mat:"assets/lab/gen/n11-oval-mat.jpg",     jelly:"assets/lab/gen/n11-oval-jelly.jpg",     krom:"assets/lab/gen/n11-oval-krom.jpg",     simli:"assets/lab/gen/n11-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n11-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n11-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n11-yuvarlak-jelly.jpg", simli:"assets/lab/gen/n11-yuvarlak-simli.jpg" }
+  },
+  /* Batch 5 (2026-11-25): Pudra Gül No 8 — 22 of 30 cells wired from
+     a structurally clean 6x5 sheet (its middle nail renders oversized
+     in most cells — a proportion quirk of this sheet — but shape,
+     finish and color read true per cell). Glossy and chrome rows were
+     fully shape-true, the chrome a genuine rosy-pink metal with no
+     plain silver. Rejected: matte almond (its centre nail came out
+     flat-tipped, not almond) and matte coffin (tips drifted to a soft
+     point); the jelly row mostly rendered as opaque glossy or matte —
+     only the almond and stiletto cells were truly translucent with
+     the pink tint visible; glitter square drifted to almond and the
+     glitter oval cell's centre nail came out sharply pointed. */
+  8: {
+    badem:    { parlak:"assets/lab/gen/n8-badem-parlak.jpg",    jelly:"assets/lab/gen/n8-badem-jelly.jpg",    krom:"assets/lab/gen/n8-badem-krom.jpg",    simli:"assets/lab/gen/n8-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n8-kare-parlak.jpg",     mat:"assets/lab/gen/n8-kare-mat.jpg",     krom:"assets/lab/gen/n8-kare-krom.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n8-stiletto-parlak.jpg", mat:"assets/lab/gen/n8-stiletto-mat.jpg", jelly:"assets/lab/gen/n8-stiletto-jelly.jpg", krom:"assets/lab/gen/n8-stiletto-krom.jpg", simli:"assets/lab/gen/n8-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n8-tabut-parlak.jpg",    krom:"assets/lab/gen/n8-tabut-krom.jpg",    simli:"assets/lab/gen/n8-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n8-oval-parlak.jpg",     mat:"assets/lab/gen/n8-oval-mat.jpg",     krom:"assets/lab/gen/n8-oval-krom.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n8-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n8-yuvarlak-mat.jpg", krom:"assets/lab/gen/n8-yuvarlak-krom.jpg", simli:"assets/lab/gen/n8-yuvarlak-simli.jpg" }
+  },
+  /* Batch 7 (2026-11-25): Mercan No 12 — 24 of 30 cells wired from a
+     regular 6x5 single-finger sheet. Glossy, matte and jelly rows are
+     fully shape-true and the jelly row carries a real coral tint
+     fading toward the tips. The chrome row came out plain silver on
+     five shapes — only the almond cell is coral-salmon metallic, so
+     it alone is wired. The glitter row is dense coral on five shapes;
+     its coffin cell rendered a long stiletto point and was rejected
+     on the final-crop re-inspection. */
+  12: {
+    badem:    { parlak:"assets/lab/gen/n12-badem-parlak.jpg",    mat:"assets/lab/gen/n12-badem-mat.jpg",    jelly:"assets/lab/gen/n12-badem-jelly.jpg",    krom:"assets/lab/gen/n12-badem-krom.jpg",    simli:"assets/lab/gen/n12-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n12-kare-parlak.jpg",     mat:"assets/lab/gen/n12-kare-mat.jpg",     jelly:"assets/lab/gen/n12-kare-jelly.jpg",     simli:"assets/lab/gen/n12-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n12-stiletto-parlak.jpg", mat:"assets/lab/gen/n12-stiletto-mat.jpg", jelly:"assets/lab/gen/n12-stiletto-jelly.jpg", simli:"assets/lab/gen/n12-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n12-tabut-parlak.jpg",    mat:"assets/lab/gen/n12-tabut-mat.jpg",    jelly:"assets/lab/gen/n12-tabut-jelly.jpg" },
+    oval:     { parlak:"assets/lab/gen/n12-oval-parlak.jpg",     mat:"assets/lab/gen/n12-oval-mat.jpg",     jelly:"assets/lab/gen/n12-oval-jelly.jpg",     simli:"assets/lab/gen/n12-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n12-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n12-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n12-yuvarlak-jelly.jpg", simli:"assets/lab/gen/n12-yuvarlak-simli.jpg" }
+  },
+  /* Gece Mavisi No 13 — 29 of 30. Batch 7 wired 19 cells from a
+     regular 6x5 full-hand sheet (the whole round column rendered
+     medium oval, the coffin glossy/glitter cells rendered pointed,
+     the stiletto matte cell had flat square tips and the
+     almond/square chrome cells mixed plain-silver nails with blue
+     ones — all rejected). Batch 8's targeted supplementary sheet
+     filled 10 of the 11 missing cells: the whole round column
+     arrived truly short and round in all five finishes (its jelly
+     cell carries a real translucent navy tint and its chrome cell is
+     blue metal), the coffin glossy and chrome cells held flat tips,
+     the stiletto matte cell held a sharp flat point, and the almond
+     and square chrome cells came out clean blue metal on every nail.
+     Only tabut-simli is still missing: the sheet's coffin glitter
+     candidate rendered pointed and was rejected on the final crops.
+     (The supplementary sheet's background is draped satin rather than
+     the main sheet's linen — noted, not a labeling issue.) */
+  13: {
+    badem:    { parlak:"assets/lab/gen/n13-badem-parlak.jpg",    mat:"assets/lab/gen/n13-badem-mat.jpg",    jelly:"assets/lab/gen/n13-badem-jelly.jpg",    krom:"assets/lab/gen/n13-badem-krom.jpg",    simli:"assets/lab/gen/n13-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n13-kare-parlak.jpg",     mat:"assets/lab/gen/n13-kare-mat.jpg",     jelly:"assets/lab/gen/n13-kare-jelly.jpg",     krom:"assets/lab/gen/n13-kare-krom.jpg",     simli:"assets/lab/gen/n13-kare-simli.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n13-stiletto-parlak.jpg", mat:"assets/lab/gen/n13-stiletto-mat.jpg", jelly:"assets/lab/gen/n13-stiletto-jelly.jpg", krom:"assets/lab/gen/n13-stiletto-krom.jpg", simli:"assets/lab/gen/n13-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n13-tabut-parlak.jpg",    mat:"assets/lab/gen/n13-tabut-mat.jpg",    jelly:"assets/lab/gen/n13-tabut-jelly.jpg",    krom:"assets/lab/gen/n13-tabut-krom.jpg" },
+    oval:     { parlak:"assets/lab/gen/n13-oval-parlak.jpg",     mat:"assets/lab/gen/n13-oval-mat.jpg",     jelly:"assets/lab/gen/n13-oval-jelly.jpg",     krom:"assets/lab/gen/n13-oval-krom.jpg",     simli:"assets/lab/gen/n13-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n13-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n13-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n13-yuvarlak-jelly.jpg", krom:"assets/lab/gen/n13-yuvarlak-krom.jpg", simli:"assets/lab/gen/n13-yuvarlak-simli.jpg" }
+  },
+  /* Zümrüt No 14 — 26 of 30. Batch 8 wired 12 cells from a 7-column
+     sheet with the oversized-thumb proportion quirk (wired by
+     content; duplicate oval columns left unused): the glossy row
+     fully shape-true, matte only almond and square, jelly only the
+     green-tinted stiletto and coffin cells, glitter only almond and
+     oval; its chrome row came out plain silver on every shape and
+     its remaining jelly cells untinted clear (all rejected). Batch
+     9's targeted supplementary sheet — briefed hard on emerald-GREEN
+     metallic chrome (not silver) and green-tinted translucent jelly
+     — filled 14 of the 18 missing cells: the whole chrome row came
+     out green metal on all six shapes, jelly wired for almond,
+     square and oval (clearly green-tinted), matte for stiletto and
+     coffin (flat, zero shine), glitter for stiletto, coffin and
+     round (dense green). Rejected on the final crops: square
+     glitter (its pinky rendered plain matte green — a mixed cell),
+     oval matte (its thumb rendered glitter inside a matte cell);
+     no round jelly or round matte cell was delivered — the round
+     jelly position rendered glitter instead, wired by content as
+     the round glitter cell. Still missing: kare-simli, oval-mat,
+     yuvarlak-mat, yuvarlak-jelly. */
+  14: {
+    badem:    { parlak:"assets/lab/gen/n14-badem-parlak.jpg",    mat:"assets/lab/gen/n14-badem-mat.jpg",    jelly:"assets/lab/gen/n14-badem-jelly.jpg",    krom:"assets/lab/gen/n14-badem-krom.jpg",    simli:"assets/lab/gen/n14-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n14-kare-parlak.jpg",     mat:"assets/lab/gen/n14-kare-mat.jpg",     jelly:"assets/lab/gen/n14-kare-jelly.jpg",     krom:"assets/lab/gen/n14-kare-krom.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n14-stiletto-parlak.jpg", mat:"assets/lab/gen/n14-stiletto-mat.jpg", jelly:"assets/lab/gen/n14-stiletto-jelly.jpg", krom:"assets/lab/gen/n14-stiletto-krom.jpg", simli:"assets/lab/gen/n14-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n14-tabut-parlak.jpg",    mat:"assets/lab/gen/n14-tabut-mat.jpg",    jelly:"assets/lab/gen/n14-tabut-jelly.jpg",    krom:"assets/lab/gen/n14-tabut-krom.jpg",    simli:"assets/lab/gen/n14-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n14-oval-parlak.jpg",     jelly:"assets/lab/gen/n14-oval-jelly.jpg",     krom:"assets/lab/gen/n14-oval-krom.jpg",     simli:"assets/lab/gen/n14-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n14-yuvarlak-parlak.jpg", krom:"assets/lab/gen/n14-yuvarlak-krom.jpg", simli:"assets/lab/gen/n14-yuvarlak-simli.jpg" }
+  },
+  /* Batch 8 (2026-11-25): Gece Moru No 15 — 24 of 30 cells wired
+     from a clean 6x5 single-nail macro sheet (each cell one large
+     nail flanked by bare neighbour fingers, like the No 12 sheet);
+     every wired cell was verified on the labeled final crops.
+     Glossy and matte rows are shape-true on five shapes — no true
+     short-round cell exists in either (the sixth column renders
+     medium oval, rejected as round). The jelly row carries a true
+     translucent purple tint on square, stiletto, coffin and oval;
+     its almond cell came out untinted clear and its sixth column is
+     again medium oval (both rejected). The chrome row is clean
+     violet-purple metal on square, stiletto, coffin, oval and a
+     genuinely shorter, rounder sixth column wired as round; no
+     almond chrome cell exists (the row's first column is a wide
+     coffin duplicate). The glitter row is dense purple on almond,
+     stiletto, coffin, oval and round; no square glitter cell exists.
+     Still missing: yuvarlak-parlak, yuvarlak-mat, badem-jelly,
+     yuvarlak-jelly, badem-krom, kare-simli. */
+  15: {
+    badem:    { parlak:"assets/lab/gen/n15-badem-parlak.jpg",    mat:"assets/lab/gen/n15-badem-mat.jpg",    simli:"assets/lab/gen/n15-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n15-kare-parlak.jpg",     mat:"assets/lab/gen/n15-kare-mat.jpg",     jelly:"assets/lab/gen/n15-kare-jelly.jpg",     krom:"assets/lab/gen/n15-kare-krom.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n15-stiletto-parlak.jpg", mat:"assets/lab/gen/n15-stiletto-mat.jpg", jelly:"assets/lab/gen/n15-stiletto-jelly.jpg", krom:"assets/lab/gen/n15-stiletto-krom.jpg", simli:"assets/lab/gen/n15-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n15-tabut-parlak.jpg",    mat:"assets/lab/gen/n15-tabut-mat.jpg",    jelly:"assets/lab/gen/n15-tabut-jelly.jpg",    krom:"assets/lab/gen/n15-tabut-krom.jpg",    simli:"assets/lab/gen/n15-tabut-simli.jpg" },
+    oval:     { parlak:"assets/lab/gen/n15-oval-parlak.jpg",     mat:"assets/lab/gen/n15-oval-mat.jpg",     jelly:"assets/lab/gen/n15-oval-jelly.jpg",     krom:"assets/lab/gen/n15-oval-krom.jpg",     simli:"assets/lab/gen/n15-oval-simli.jpg" },
+    yuvarlak: { krom:"assets/lab/gen/n15-yuvarlak-krom.jpg", simli:"assets/lab/gen/n15-yuvarlak-simli.jpg" }
+  },
+  /* Batch 9 (2026-11-25): Antrasit No 16 — 14 of 30 cells wired from
+     a regular 6x5 sheet whose panels are squat (320x256), so every
+     crop is a portrait center-slice of the panel: three-finger close
+     framing, softer than the full-hand batches. The jelly row is
+     fully shape-true — smoky translucent grey on all six shapes.
+     The glossy row wired for almond, square, stiletto and round
+     (its coffin-position cell rendered almond and its
+     oval-position cell pointed to almond — no true coffin or oval
+     glossy cell exists). The matte row rendered grotesque oversized
+     matte slabs over the fingers on five shapes — rejected; only
+     the round matte cell kept normal proportions and is wired. The
+     chrome row deformed into elongated metal tubes or mixed
+     clear/metal cells on every shape — rejected whole. The glitter
+     row wired for almond and stiletto, plus its coffin-position
+     cell wired by content as oval glitter (rounded tips); its
+     square-position cell was almond and its round-position cell
+     medium oval (both rejected). Still missing: tabut-parlak,
+     oval-parlak, badem-mat, kare-mat, stiletto-mat, tabut-mat,
+     oval-mat, the whole krom row, kare-simli, tabut-simli,
+     yuvarlak-simli. */
+  16: {
+    badem:    { parlak:"assets/lab/gen/n16-badem-parlak.jpg",    jelly:"assets/lab/gen/n16-badem-jelly.jpg",    simli:"assets/lab/gen/n16-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n16-kare-parlak.jpg",     jelly:"assets/lab/gen/n16-kare-jelly.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n16-stiletto-parlak.jpg", jelly:"assets/lab/gen/n16-stiletto-jelly.jpg", simli:"assets/lab/gen/n16-stiletto-simli.jpg" },
+    tabut:    { jelly:"assets/lab/gen/n16-tabut-jelly.jpg" },
+    oval:     { jelly:"assets/lab/gen/n16-oval-jelly.jpg",     simli:"assets/lab/gen/n16-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n16-yuvarlak-parlak.jpg", mat:"assets/lab/gen/n16-yuvarlak-mat.jpg", jelly:"assets/lab/gen/n16-yuvarlak-jelly.jpg" }
+  },
+  /* Batch 9 (2026-11-25): Bitter Çikolata No 17 — 15 of 30 cells
+     wired by content from an irregular 7-column x 6-row mosaic
+     sheet that mixes hand panels with loose press-on nail tips and
+     flat color-swatch tiles (the non-hand material was rejected
+     whole). The glossy row completed all six shapes from hand
+     panels (the short square cell and the short round cell came
+     from two different panels, told apart by tip shape on the final
+     crops). The jelly row carries a true translucent dark-brown
+     tint on almond, stiletto, coffin and round (no square or oval
+     jelly hand panel exists). The chrome row wired for almond only
+     — a genuine dark bronze-brown metal; the second chrome hand
+     panel mixed rounded tips into a squarish cell (rejected as
+     square chrome) and the remaining chrome panels were plain
+     silver (rejected). The glitter row wired for almond from a hand
+     panel and for stiletto, oval and round from single-nail macro
+     cells in the No 15 style. No matte hand panel exists anywhere
+     on the sheet — the matte finish is entirely unwired, as are
+     kare-jelly, oval-jelly, kare-krom, stiletto-krom, tabut-krom,
+     oval-krom, yuvarlak-krom, kare-simli and tabut-simli. This
+     sheet's framing is fingers-close, like batches 4 and 9's No 16. */
+  17: {
+    badem:    { parlak:"assets/lab/gen/n17-badem-parlak.jpg",    jelly:"assets/lab/gen/n17-badem-jelly.jpg",    krom:"assets/lab/gen/n17-badem-krom.jpg",    simli:"assets/lab/gen/n17-badem-simli.jpg" },
+    kare:     { parlak:"assets/lab/gen/n17-kare-parlak.jpg" },
+    stiletto: { parlak:"assets/lab/gen/n17-stiletto-parlak.jpg", jelly:"assets/lab/gen/n17-stiletto-jelly.jpg", simli:"assets/lab/gen/n17-stiletto-simli.jpg" },
+    tabut:    { parlak:"assets/lab/gen/n17-tabut-parlak.jpg",    jelly:"assets/lab/gen/n17-tabut-jelly.jpg" },
+    oval:     { parlak:"assets/lab/gen/n17-oval-parlak.jpg",     simli:"assets/lab/gen/n17-oval-simli.jpg" },
+    yuvarlak: { parlak:"assets/lab/gen/n17-yuvarlak-parlak.jpg", jelly:"assets/lab/gen/n17-yuvarlak-jelly.jpg", simli:"assets/lab/gen/n17-yuvarlak-simli.jpg" }
+  }
+};
+function comboMedia(){
+  var byColor = COMBO_MEDIA[state.color.n];
+  if(!byColor) return null;
+  var sh = state.shape, fi = state.finish.id;
+  if(byColor[sh] && byColor[sh][fi]) return { src:byColor[sh][fi], shape:sh, finish:fi, exact:true };
+  /* The exact cell is not produced yet. NEVER leave the selection
+     silent: fall back to the NEAREST produced cell of the SAME color,
+     preferring the dimension the user touched last (the finish rail
+     keeps the chosen finish and moves the shape; the shape rail keeps
+     the chosen shape and moves the finish), then the smallest shape /
+     finish distance. applyMedia labels the image with the combination
+     it actually shows, so the fallback is visible, never disguised. */
+  var sIds = SHAPES.map(function(s){ return s.id; });
+  var fIds = FINISHES.map(function(f){ return f.id; });
+  var si = sIds.indexOf(sh), fi0 = fIds.indexOf(fi);
+  var prioFinish = state.lastDim === "finish";
+  var best = null, bestScore = Infinity;
+  sIds.forEach(function(s2, sj){
+    var row = byColor[s2]; if(!row) return;
+    fIds.forEach(function(f2, fj){
+      var src = row[f2]; if(!src) return;
+      var score = (sj !== si ? (prioFinish ? 100 : 1000) : 0)
+                + (fj !== fi0 ? (prioFinish ? 1000 : 100) : 0)
+                + Math.abs(sj - si) * 10 + Math.abs(fj - fi0);
+      if(score < bestScore){ bestScore = score; best = { src:src, shape:s2, finish:f2, exact:false }; }
+    });
+  });
+  return best;
+}
+function shapeNameById(id){ var s = SHAPES.filter(function(x){ return x.id === id; })[0]; return s ? s.name : id; }
+function finishNameById(id){ var f = FINISHES.filter(function(x){ return x.id === id; })[0]; return f ? f.name : id; }
+var labImg = document.getElementById("labMediaImg");
+var labVideo = document.getElementById("labMediaVideo");
+var labTag = document.getElementById("labMediaTag");
+var finImg = document.getElementById("finMediaImg");
+var finVideo = document.getElementById("finMediaVideo");
+function setMediaEls(imgEl, videoEl, m){
+  if(!imgEl || !videoEl) return;
+  if(m.type === "video"){
+    imgEl.style.display = "none";
+    videoEl.style.display = "block";
+    var src = videoEl.querySelector("source");
+    if(src.getAttribute("src") !== m.src){ src.setAttribute("src", m.src); videoEl.load(); }
+    videoEl.setAttribute("poster", m.poster);
+    if(!reduced){ try { var pr = videoEl.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e){} }
+  } else {
+    try { videoEl.pause(); } catch(e){}
+    videoEl.style.display = "none";
+    imgEl.style.display = "block";
+    if(imgEl.getAttribute("src") !== m.src) imgEl.setAttribute("src", m.src);
+  }
+}
+function applyMedia(){
+  var m, name, meta, tag, mini;
+  var combo = comboMedia();
+  if(combo){
+    /* a produced combination image of this color: the exact cell when
+       it exists, otherwise the nearest produced cell of the same color
+       (see comboMedia). Either way the label names the combination the
+       image ACTUALLY shows — an unproduced selection is announced as
+       the nearest combination, never passed off as the exact one */
+    m = { type:"img", src:combo.src };
+    name = state.color.name;
+    var shownShape = shapeNameById(combo.shape), shownFinish = finishNameById(combo.finish);
+    if(combo.exact){
+      meta = "No " + state.color.n + " · üretilmiş tam kombinasyon görseli — " + shownShape + " şekli · " + shownFinish + " bitiş · orta uzunluk";
+      tag = "Üretilmiş görsel · tam kombinasyon: " + state.color.name + " · " + shownShape + " · " + shownFinish;
+      labImg.alt = state.color.name + " rengi, " + shownShape + " şekli ve " + shownFinish + " bitişin tam kombinasyonunu gösteren üretilmiş el görseli";
+      finImg.alt = state.color.name + " · " + shownShape + " · " + shownFinish + " kombinasyonunun üretilmiş görseli";
+    } else {
+      meta = "No " + state.color.n + " · seçtiğin kombinasyon henüz üretilmedi — gösterilen, bu rengin en yakın hazır kombinasyonu: " + shownShape + " şekli · " + shownFinish + " bitiş · orta uzunluk";
+      tag = "Üretilmiş görsel · en yakın hazır kombinasyon: " + state.color.name + " · " + shownShape + " · " + shownFinish;
+      labImg.alt = state.color.name + " renginin en yakın hazır kombinasyonu olan " + shownShape + " şekli ve " + shownFinish + " bitişi gösteren üretilmiş el görseli";
+      finImg.alt = state.color.name + " · en yakın hazır kombinasyon: " + shownShape + " · " + shownFinish;
+    }
+    mini = null;
+  } else if(state.view === "shape"){
+    m = { type:"img", src:SHAPE_MEDIA[state.shape] };
+    name = shapeName() + " Şekli";
+    meta = "Gerçek fotoğraf · nötr tonda, doğal uzunlukta — yalnızca şekil örneği";
+    tag = "Gerçek fotoğraf · şekil: " + shapeName() + " (nötr ton)";
+    labImg.alt = shapeName() + " şeklindeki gerçek tırnakların nötr tonda çekilmiş gerçek fotoğrafı";
+    finImg.alt = shapeName() + " şeklinin nötr tondaki gerçek fotoğrafı";
+    var cm = colorMedia(state.color);
+    mini = {
+      src: cm.type === "video" ? cm.poster : cm.src,
+      kind: "Renk örneği",
+      label: (cm.type === "video" ? "Gerçek video" : "Gerçek fotoğraf") + " — " + state.color.name + " rengi (No " + state.color.n + ")",
+      alt: state.color.name + " renginin gerçek çekimi"
+    };
+  } else {
+    m = colorMedia(state.color);
+    name = state.color.name;
+    meta = "No " + state.color.n + (m.type === "video" ? " · gerçek video" : " · gerçek fotoğraf") + " — yalnızca renk örneği";
+    tag = (m.type === "video" ? "Gerçek video" : "Gerçek fotoğraf") + " · renk: " + state.color.name;
+    labImg.alt = state.color.name + " rengi gerçekten sürmüş gerçek el " + (m.type === "video" ? "videosu" : "fotoğrafı");
+    finImg.alt = state.color.name + " renginin gerçek çekimi";
+    mini = {
+      src: SHAPE_MEDIA[state.shape],
+      kind: "Şekil örneği",
+      label: "Gerçek fotoğraf — " + shapeName() + " şekli, nötr tonda",
+      alt: shapeName() + " şeklinin nötr tondaki gerçek fotoğrafı"
+    };
+  }
+  setMediaEls(labImg, labVideo, m);
+  setMediaEls(finImg, finVideo, m);
+  if(labTag) labTag.textContent = tag;
+  document.getElementById("handColorName").textContent = name;
+  document.getElementById("handColorMeta").textContent = meta;
+  var miniDim = document.getElementById("miniDim");
+  if(miniDim) miniDim.style.display = mini ? "" : "none";
+  var miniImg = document.getElementById("miniDimImg");
+  if(mini && miniImg){
+    if(miniImg.getAttribute("src") !== mini.src) miniImg.setAttribute("src", mini.src);
+    miniImg.alt = mini.alt;
+  }
+  var miniKind = document.getElementById("miniDimKind");
+  if(mini && miniKind) miniKind.textContent = mini.kind;
+  var miniLabel = document.getElementById("miniDimLabel");
+  if(mini && miniLabel) miniLabel.textContent = mini.label;
+}
+/* pause the lab/finale videos while their section is off-screen */
+if("IntersectionObserver" in window){
+  var ioV = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target.id === "lab" ? labVideo : finVideo;
+      if(!v || v.style.display === "none") return;
+      if(e.isIntersecting && !reduced){ try { var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(err){} }
+      else { try { v.pause(); } catch(err){} }
+    });
+  }, { threshold:.08 });
+  ioV.observe(document.getElementById("lab"));
+  ioV.observe(document.getElementById("finale"));
+}
+
+/* ===== COLOR STAGE: a self-playing theater. NO scroll scrubbing here — the
+   stage auto-plays when it enters the viewport and can also be driven by
+   clicking the bottle chips. The five hero colors are five DIFFERENT real
+   hand videos: in each clip the nails were painted that exact color in
+   front of the camera (licensed stock footage, colors exactly as filmed —
+   nothing re-graded, nothing overlaid). A color change is a short
+   cross-dissolve between the clips, with nothing laid over the video.
+   For every color change:
+   - the shade's bottle — a REAL-TIME 3D glass model (Three.js, below) —
+     enters BACK-TO-FRONT: it starts deep in the background, small at the
+     horizon (entry point alternating back-right / back-left / back-center),
+     and approaches the camera along the floor, growing only by true
+     perspective, while spinning around its own VERTICAL axis like a top:
+     three full turns on one decelerating ease, so the spin dies exactly
+     as it arrives — large, front-center, upright, facing front — then it
+     floats calmly; its real shadow travels with the depth;
+   - a short synthesized glass-on-hard-floor rolling sound plays during
+     the approach and stops at the settle (browser policy: only after the
+     visitor's first interaction with the page; a mute toggle lives in
+     the stage controls);
+   - the stage backdrop and framing never change — only the bottle, the
+     video, the name, and a whisper of ambient tint change. ===== */
+var STAGE_COLORS = [
+  { name:"Kiraz Bordo", code:"No 10 · Pembe & Kırmızı", hex:"#a31630", n:10 },
+  { name:"Gül Beji", code:"No 05 · Nude", hex:"#d9afa0", n:5 },
+  { name:"Karamel", code:"No 04 · Nude", hex:"#b07b4f", n:4 },
+  { name:"Bebek Mavisi", code:"No 21 · Pastel", hex:"#a9cdec", n:21 },
+  { name:"Lavanta", code:"No 19 · Mor", hex:"#b45fd0", n:19 }
+];
+var theater = document.getElementById("theater");
+var stageVideos = Array.prototype.slice.call(document.querySelectorAll("#stageScreen video"));
+var stageNameEl = document.getElementById("stageNameTitle");
+var stageCodeEl = document.getElementById("stageColorCode");
+var stageCountEl = document.getElementById("stageColorCount");
+var stageGlowEl = document.getElementById("theaterGlow");
+var bottleZone = document.getElementById("bottleZone");
+var stageControls = document.getElementById("stageControls");
+var DWELL = 4600;
+var stCur = 0, stBusy = false, stAuto = !reduced, stInView = false;
+var stTimer = null, stBarTween = null;
+var stageChips = [];
+STAGE_COLORS.forEach(function(c, i){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip" + (i === 0 ? " sel" : "");
+  b.setAttribute("aria-label", c.name + " rengini sahneye getir");
+  b.innerHTML = '<img src="assets/bottles/cut-n' + c.n + '.png" alt="" loading="lazy" /><span class="c-name">' + c.name + '</span><span class="c-bar"><i></i></span>';
+  b.addEventListener("click", function(){
+    setStageAuto(false);
+    goStage(i);
+  });
+  stageControls.appendChild(b);
+  stageChips.push({ btn:b, bar:b.querySelector(".c-bar i") });
+});
+var stageToggle = document.createElement("button");
+stageToggle.type = "button";
+stageToggle.className = "stage-toggle";
+stageToggle.innerHTML = '<span class="tg-ic">❚❚</span><span>Otomatik</span>';
+stageToggle.setAttribute("aria-label", "Otomatik geçişi aç veya kapat");
+stageToggle.addEventListener("click", function(){ setStageAuto(!stAuto); if(stAuto) scheduleStage(); });
+stageControls.appendChild(stageToggle);
+/* ----- entrance sound: a short synthesized glass-bottle-on-hard-floor roll
+   (assets/roll-sound.mp3, generated for this page). Browsers refuse audio
+   before the visitor's first interaction, so the sound unlocks on the
+   first pointer/key press anywhere on the page; chip clicks always count.
+   Auto-advance entrances stay silent until that first interaction. ----- */
+var rollAudio = new Audio("assets/roll-sound.mp3");
+rollAudio.preload = "auto";
+rollAudio.volume = .55;
+var soundOn = true, soundUnlocked = false;
+function unlockSound(){ soundUnlocked = true; }
+window.addEventListener("pointerdown", unlockSound, { once:true });
+window.addEventListener("keydown", unlockSound, { once:true });
+function playRollSound(){
+  if(!soundOn || !soundUnlocked || reduced) return;
+  try { rollAudio.currentTime = 0; var p = rollAudio.play(); if(p && p.catch) p.catch(function(){}); } catch(e){}
+}
+function stopRollSound(){
+  try { rollAudio.pause(); rollAudio.currentTime = 0; } catch(e){}
+}
+var soundToggle = document.createElement("button");
+soundToggle.type = "button";
+soundToggle.className = "stage-toggle";
+soundToggle.setAttribute("aria-label", "Dönüş sesini aç veya kapat");
+soundToggle.innerHTML = '<span class="tg-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path class="sw" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="sw" d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg></span><span>Ses</span>';
+function paintSoundToggle(){
+  soundToggle.querySelectorAll(".sw").forEach(function(p){ p.style.opacity = soundOn ? "1" : ".25"; });
+  soundToggle.style.opacity = soundOn ? "1" : ".65";
+}
+soundToggle.addEventListener("click", function(){
+  soundOn = !soundOn;
+  unlockSound();
+  if(!soundOn) stopRollSound();
+  paintSoundToggle();
+});
+paintSoundToggle();
+stageControls.appendChild(soundToggle);
+/* ----- THE 3D BOTTLE (Three.js, vendored locally at assets/three.min.js):
+   a real-time glass model performs the stage entrance — no cut-out photo
+   moves on stage any more; the photographed bottles remain only as the
+   small clickable chips under the stage. If WebGL itself is unavailable
+   the bottle zone simply stays empty while the videos keep changing.
+   The bottle is lathe-turned (LatheGeometry): a wide rounded base,
+   shoulders curving into a neck; the glass is a clearcoat
+   MeshPhysicalMaterial shell with a painted studio environment
+   (softboxes on an equirect canvas, fed through PMREM) so highlights
+   and reflections travel across it as it turns — it reads as a
+   photographed product, not a drawing. Inside sits the lacquer itself:
+   a rounded lathe solid, recolored per shade, never a flat rectangle.
+   Above the neck, a long glossy black cap with a gold band. Studio
+   lighting (warm key spot with soft shadows, cool rim, hemisphere fill)
+   and a warm stage floor that fades into the backdrop and catches the
+   bottle's real shadow.
+   THE PATH is back-to-front: the bottle starts deep in the background —
+   small at the horizon, its entry point alternating back-right /
+   back-left / back-center — and travels toward the camera along the
+   floor, growing ONLY by perspective, while spinning around its own
+   vertical axis like a top (three full turns on one decelerating ease,
+   the spin dying exactly as it arrives), ending large at front-center,
+   upright and facing front, then floating gently. ----- */
+var use3D = false;
+var B3_REST_Z = -0.7;
+var b3State = { x:0, z:B3_REST_Z, rot:0, resting:true, t0:0 };
+var b3SetColor = function(){};
+var b3Size = function(){};
+var B3_ENTRIES = [ { x:3.4, z:-13.5 }, { x:-3.4, z:-13.5 }, { x:0, z:-15 } ];
+var b3Entry = 0;
+(function initBottle3D(){
+  if(typeof THREE === "undefined") return;
+  var canvasEl = document.getElementById("bottleCanvas");
+  if(!canvasEl || !bottleZone) return;
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas:canvasEl, antialias:true, alpha:true }); }
+  catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  var scene = new THREE.Scene();
+  /* NOTE on color: with sRGB output encoding, raw hex values are treated
+     as linear and come out washed bright — every scene color below is
+     converted from sRGB so what renders is the color that was picked */
+  scene.fog = new THREE.Fog(new THREE.Color(0x20131a).convertSRGBToLinear(), 13, 30);
+  var camera = new THREE.PerspectiveCamera(36, 1.4, .1, 100);
+  camera.position.set(0, 1.85, 5.4);
+  camera.lookAt(0, .95, -1.5);
+
+  /* painted studio environment: warm dark room, two bright softboxes
+     left and right, a warm strip overhead — PMREM turns it into the
+     reflections that make the glass read as photographed */
+  var ec = document.createElement("canvas"); ec.width = 1024; ec.height = 512;
+  var g2 = ec.getContext("2d");
+  var lg = g2.createLinearGradient(0, 0, 0, 512);
+  lg.addColorStop(0, "#513b43"); lg.addColorStop(.45, "#25151b"); lg.addColorStop(1, "#0c0608");
+  g2.fillStyle = lg; g2.fillRect(0, 0, 1024, 512);
+  function glow(x, y, r, col){
+    var rg = g2.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)");
+    g2.fillStyle = rg; g2.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  glow(170, 200, 175, "rgba(255,243,222,.95)");
+  glow(854, 200, 175, "rgba(255,236,208,.92)");
+  glow(512, 40, 300, "rgba(255,214,160,.5)");
+  glow(512, 470, 320, "rgba(140,70,55,.4)");
+  g2.fillStyle = "rgba(255,250,238,.9)";
+  g2.shadowColor = "rgba(255,250,238,.9)"; g2.shadowBlur = 26;
+  g2.fillRect(148, 118, 40, 196); g2.fillRect(836, 118, 40, 196);
+  g2.shadowBlur = 0;
+  var envTex = new THREE.CanvasTexture(ec);
+  envTex.mapping = THREE.EquirectangularReflectionMapping;
+  var pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromEquirectangular(envTex).texture;
+
+  /* warm stage floor: a disc fading into the backdrop, catching the
+     bottle's real shadow plus a sheen of the environment */
+  var fc = document.createElement("canvas"); fc.width = fc.height = 256;
+  var fg = fc.getContext("2d");
+  var frg = fg.createRadialGradient(128, 128, 10, 128, 128, 128);
+  frg.addColorStop(0, "#ffffff"); frg.addColorStop(.38, "#8a8a8a"); frg.addColorStop(1, "#000000");
+  fg.fillStyle = frg; fg.fillRect(0, 0, 256, 256);
+  var floor = new THREE.Mesh(
+    new THREE.CircleGeometry(17, 48),
+    new THREE.MeshStandardMaterial({ color:new THREE.Color(0x2a171d).convertSRGBToLinear(), roughness:.65, metalness:.05, envMapIntensity:.25, transparent:true, alphaMap:new THREE.CanvasTexture(fc) })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, 0, -6);
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  var key = new THREE.SpotLight(0xfff0da, 1.05, 0, .38, 1, 1.4);
+  key.position.set(2.5, 9, 5.5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.bias = -0.0004;
+  key.target.position.set(0, 0, -2);
+  scene.add(key); scene.add(key.target);
+  var rim = new THREE.DirectionalLight(0xd8deff, .5);
+  rim.position.set(-6, 4.5, -7);
+  scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffe6c8, 0x1c0d12, .3));
+
+  function lathe(pts){
+    return new THREE.LatheGeometry(pts.map(function(p){ return new THREE.Vector2(p[0], p[1]); }), 72);
+  }
+  var bottle = new THREE.Group();
+  var floater = new THREE.Group();
+  bottle.add(floater);
+  /* the glass is a clearcoat shell with strong environment reflections —
+     transparent, never opaque — so the lacquer's own color reads through
+     it exactly as it does through a real bottle's glass */
+  var glass = new THREE.Mesh(
+    lathe([[0,0],[.40,0],[.50,.03],[.535,.10],[.535,.76],[.515,.90],[.45,1.03],[.34,1.13],[.225,1.19],[.205,1.25],[.205,1.36]]),
+    new THREE.MeshPhysicalMaterial({ color:0xffffff, metalness:0, roughness:.05, transparent:true, opacity:.16, clearcoat:1, clearcoatRoughness:.05, envMapIntensity:1.7, specularIntensity:1, depthWrite:false })
+  );
+  glass.castShadow = true;
+  var liquidMat = new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:.1, metalness:0, clearcoat:.8, clearcoatRoughness:.18, envMapIntensity:.55, emissiveIntensity:.15 });
+  var liquid = new THREE.Mesh(
+    lathe([[0,.05],[.38,.05],[.462,.09],[.486,.16],[.486,.68],[.47,.79],[.415,.87],[.295,.915],[0,.925]]),
+    liquidMat
+  );
+  liquid.castShadow = true;
+  var cap = new THREE.Mesh(
+    lathe([[0,1.235],[.238,1.235],[.242,1.32],[.242,2.02],[.232,2.12],[.15,2.165],[0,2.165]]),
+    new THREE.MeshPhysicalMaterial({ color:new THREE.Color(0x0b0b0d).convertSRGBToLinear(), metalness:0, roughness:.3, clearcoat:1, clearcoatRoughness:.12, envMapIntensity:1.15 })
+  );
+  cap.castShadow = true;
+  var band = new THREE.Mesh(
+    new THREE.CylinderGeometry(.249, .249, .075, 72),
+    new THREE.MeshStandardMaterial({ color:new THREE.Color(0xd9a441).convertSRGBToLinear(), metalness:1, roughness:.27, envMapIntensity:1.2 })
+  );
+  band.position.y = 1.27;
+  band.castShadow = true;
+  floater.add(glass); floater.add(liquid); floater.add(cap); floater.add(band);
+  bottle.position.set(b3State.x, 0, b3State.z);
+  /* the group origin sits on the floor, so scaling grows the bottle
+     upward from its base — at rest it fills about two thirds of the
+     stage height, a real front-row presence */
+  bottle.scale.setScalar(1.18);
+  scene.add(bottle);
+
+  b3SetColor = function(hex){
+    var col = new THREE.Color(hex).convertSRGBToLinear();
+    liquidMat.color.copy(col);
+    liquidMat.emissive.copy(col);
+  };
+  b3SetColor("#a31630");   /* the opening shade, Kiraz Bordo */
+  b3Size = function(){
+    var w = bottleZone.clientWidth, h = bottleZone.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  b3Size();
+  /* the first frame renders immediately at init, so the bottle already
+     stands on stage before any animation loop or scroll happens */
+  renderer.render(scene, camera);
+  use3D = true;
+  window.addEventListener("resize", b3Size);
+  setTimeout(b3Size, 350);
+  (function loop(now){
+    requestAnimationFrame(loop);
+    if(!stInView && !stBusy) return;
+    if(b3State.resting && !reduced){
+      var t = ((now || 0) - b3State.t0) / 1000;
+      floater.position.y = Math.sin(t * 1.35) * .05;
+      floater.rotation.y = Math.sin(t * .8) * .12;
+      floater.rotation.x = Math.sin(t * 1.05) * .02;
+    } else {
+      floater.position.y = 0; floater.rotation.y = 0; floater.rotation.x = 0;
+    }
+    bottle.position.x = b3State.x;
+    bottle.position.z = b3State.z;
+    bottle.rotation.y = b3State.rot;
+    renderer.render(scene, camera);
+  })(0);
+})();
+/* the full 3D entrance: back-to-front approach + vertical-axis top spin */
+function goStage3D(i, swapMedia){
+  var e = B3_ENTRIES[b3Entry % B3_ENTRIES.length]; b3Entry++;
+  b3SetColor(STAGE_COLORS[i].hex);
+  b3State.resting = false;
+  b3State.x = e.x; b3State.z = e.z;
+  var target = b3State.rot + Math.PI * 6;   /* exactly 3 turns → lands facing front */
+  var tl = gsap.timeline({ onComplete:function(){
+    stBusy = false; stopRollSound();
+    b3State.resting = true; b3State.t0 = performance.now();
+    scheduleStage();
+  }});
+  tl.call(swapMedia, null, .3);
+  tl.call(playRollSound, null, .05);
+  tl.call(stopRollSound, null, 1.8);
+  /* position and spin share one decelerating ease: fast out of the depth,
+     easing as it nears the camera, the spin dying with the approach like
+     a top running down — the size grows by perspective alone, never by
+     sideways scaling */
+  tl.to(b3State, { x:0, z:B3_REST_Z, duration:1.9, ease:"power3.out" }, 0);
+  tl.to(b3State, { rot:target, duration:1.9, ease:"power3.out" }, 0);
+  /* the name lands while the bottle approaches */
+  tl.fromTo([stageNameEl, stageCodeEl, stageCountEl], { opacity:0, y:16 }, { opacity:1, y:0, duration:.5, stagger:.06, ease:"power2.out" }, .55);
+}
+/* reduced motion / no GSAP with WebGL available: the 3D bottle simply
+   stands at front-center in the new shade — no approach, no spin */
+function stage3DInstant(i, swapMedia){
+  b3SetColor(STAGE_COLORS[i].hex);
+  b3State.x = 0; b3State.z = B3_REST_Z; b3State.rot = 0;
+  b3State.resting = true; b3State.t0 = performance.now();
+  swapMedia();
+  scheduleStage();
+}
+function setStageAuto(on){
+  stAuto = on && !reduced;
+  stageToggle.querySelector(".tg-ic").textContent = stAuto ? "❚❚" : "▶";
+  if(!stAuto) killStageTimer();
+}
+function killStageTimer(){
+  if(stTimer){ if(stTimer.kill) stTimer.kill(); else clearTimeout(stTimer); stTimer = null; }
+  if(stBarTween){ if(stBarTween.kill) stBarTween.kill(); else if(stBarTween.pause) stBarTween.pause(); stBarTween = null; }
+}
+/* The five clips are different real shoots, so only the visible one plays;
+   the others pause under the cross-dissolve (the .on class + 600ms opacity
+   transition), with nothing overlaid on the video. */
+function playStageVideo(i){
+  stageVideos.forEach(function(v, k){
+    v.classList.toggle("on", k === i);
+    if(k === i && !reduced){ try { var p = v.play(); if(p && p.catch) p.catch(function(){}); } catch(e){} }
+    else { try { v.pause(); } catch(e){} }
+  });
+}
+function scheduleStage(){
+  killStageTimer();
+  if(!stAuto || !stInView || stBusy || reduced) return;
+  var bar = stageChips[stCur].bar;
+  if(hasGsap){
+    stBarTween = gsap.fromTo(bar, { width:"0%" }, { width:"100%", duration:DWELL/1000, ease:"none" });
+    stTimer = gsap.delayedCall(DWELL/1000, function(){ goStage((stCur + 1) % STAGE_COLORS.length); });
+  } else {
+    bar.style.width = "100%";
+    stTimer = setTimeout(function(){ goStage((stCur + 1) % STAGE_COLORS.length); }, DWELL);
+  }
+}
+function goStage(i){
+  if(stBusy || i === stCur) { if(!stBusy) scheduleStage(); return; }
+  stCur = i;
+  killStageTimer();
+  var c = STAGE_COLORS[i];
+  stageChips.forEach(function(ch, k){
+    ch.btn.classList.toggle("sel", k === i);
+    ch.bar.style.width = "0%";
+  });
+  function swapMedia(){
+    /* cross-dissolve between the two real clips (the .on class + 600ms
+       opacity transition) — nothing is overlaid on the video */
+    playStageVideo(i);
+    stageNameEl.textContent = c.name;
+    stageCodeEl.textContent = c.code;
+    stageCountEl.textContent = (i + 1) + " / " + STAGE_COLORS.length;
+    stageGlowEl.style.background = "radial-gradient(55% 42% at 28% 34%," + c.hex + " 0%,transparent 70%)";
+  }
+  if(use3D && hasGsap && !reduced){
+    /* the 3D entrance: the glass bottle approaches from the depth,
+       spinning around its vertical axis like a top */
+    stBusy = true;
+    goStage3D(i, swapMedia);
+  } else if(use3D){
+    stage3DInstant(i, swapMedia);
+  } else {
+    /* no WebGL on this device: the video and name still change; the
+       bottle zone simply stays empty — no cut-out photo is ever moved
+       across the stage */
+    swapMedia();
+    scheduleStage();
+  }
+}
+/* autoplay only while the theater is on screen */
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      stInView = e.isIntersecting;
+      if(stInView){
+        playStageVideo(stCur);
+        if(use3D){ b3State.resting = true; b3State.t0 = performance.now(); }
+        scheduleStage();
+      }
+      else { killStageTimer(); stageVideos.forEach(function(v){ try { v.pause(); } catch(err){} }); }
+    });
+  }, { threshold:.25 }).observe(theater);
+} else {
+  stInView = true; playStageVideo(stCur);
+}
+if(reduced){ stageToggle.querySelector(".tg-ic").textContent = "▶"; }
+
+/* Features reveal — each card a different motion */
+if(hasGsap && typeof ScrollTrigger !== "undefined" && !reduced){
+  document.querySelectorAll(".feat").forEach(function(card){
+    var kind = card.getAttribute("data-anim");
+    var from = kind === "left" ? { x:-70, opacity:0, rotate:-3 } : kind === "right" ? { x:70, opacity:0, rotate:3 } : { y:70, opacity:0, scale:.92 };
+    gsap.from(card, Object.assign({}, from, { duration:1, ease:"power3.out",
+      scrollTrigger:{ trigger:card, start:"top 85%" } }));
+  });
+}
+
+/* ===== Hand gesture: the whole hand flips to its side / closes, swaps, returns ===== */
+var handFlip = document.getElementById("handFlip");
+var handPhoto = document.getElementById("handPhoto");
+var handShadow = document.getElementById("handShadow");
+var flipping = false;
+function gesture(kind, apply){
+  if(!hasGsap || reduced){ apply(); return; }
+  if(flipping){ apply(); return; }
+  flipping = true;
+  var dirY = kind === "shape" ? 68 : kind === "addon" ? -40 : kind === "finish" ? -52 : -76;
+  var tl = gsap.timeline({ onComplete:function(){ flipping = false; } });
+  if(kind === "length"){
+    tl.to(handFlip, { rotationX:-17, scaleY:.955, duration:.24, ease:"power2.in" }, 0)
+      .to(handPhoto, { filter:"brightness(.7) saturate(.9)", duration:.24 }, 0)
+      .to(handShadow, { scaleX:.7, opacity:.8, duration:.24 }, 0)
+      .add(function(){ apply(); })
+      .to(handFlip, { rotationX:0, scaleY:1, duration:.65, ease:"elastic.out(1,.5)" })
+      .to(handPhoto, { filter:"brightness(1) saturate(1)", duration:.45 }, "<")
+      .to(handShadow, { scaleX:1, opacity:.55, duration:.45 }, "<");
+  } else {
+    tl.to(handFlip, { rotationY:dirY, duration:.27, ease:"power2.in" }, 0)
+      .to(handPhoto, { filter:"brightness(.6) saturate(.85)", duration:.27 }, 0)
+      .to(handShadow, { scaleX:.42, opacity:.85, duration:.27 }, 0)
+      .add(function(){ apply(); })
+      .to(handFlip, { rotationY:0, duration:.7, ease:"elastic.out(1,.55)" })
+      .to(handPhoto, { filter:"brightness(1) saturate(1)", duration:.5 }, "<")
+      .to(handShadow, { scaleX:1, opacity:.55, duration:.5 }, "<");
+  }
+}
+
+/* ===== Controls ===== */
+function buildRail(railId, items, render, isSel, onPick){
+  var rail = document.getElementById(railId);
+  rail.innerHTML = "";
+  items.forEach(function(item){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt" + (isSel(item) ? " sel" : "");
+    b.innerHTML = render(item);
+    b.setAttribute("aria-pressed", isSel(item) ? "true" : "false");
+    b.addEventListener("click", function(){ onPick(item); centerOpt(rail, b); });
+    rail.appendChild(b);
+  });
+}
+function centerOpt(rail, b){
+  var target = b.offsetLeft - rail.clientWidth/2 + b.clientWidth/2;
+  rail.scrollTo({ left: target, behavior: reduced ? "auto" : "smooth" });
+}
+function refreshRails(){
+  buildRail("shapeRail", SHAPES, function(s){
+    return '<svg class="shape-ic" viewBox="-20 -52 40 58"><path d="'+nailPath(s.id,30,46)+'" fill="'+state.color.hex+'" stroke="#c98f5f"/></svg><span class="lbl">'+s.name+'</span>';
+  }, function(s){ return state.shape === s.id; }, function(s){ gesture("shape", function(){ state.shape = s.id; state.view = "shape"; state.lastDim = "shape"; update(); }); });
+  buildRail("lengthRail", LENGTHS, function(l){
+    return '<svg class="shape-ic" viewBox="-20 -52 40 58"><path d="'+nailPath(state.shape,28,44*l.scale)+'" fill="'+state.color.hex+'" stroke="#c98f5f"/></svg><span class="lbl">'+l.name+'</span>';
+  }, function(l){ return state.length.id === l.id; }, function(l){ gesture("length", function(){ state.length = l; update(); }); });
+  buildRail("finishRail", FINISHES, function(f){
+    var extra = f.id==="mat" ? "filter:saturate(.75)" : f.id==="jelly" ? "opacity:.65" : f.id==="krom" ? "background:linear-gradient(135deg,#f5f5f7,"+state.color.hex+",#fff,"+state.color.hex+")" : "";
+    var bg = f.id==="krom" ? "" : "background:"+state.color.hex+";";
+    /* colors with no produced combination images at all: the finish
+       cannot appear in any picture yet, so the button says so up front
+       instead of pretending to switch the image */
+    var oz = COMBO_MEDIA[state.color.n] ? "" : '<span class="oz">yalnızca özet</span>';
+    return '<span class="swatch" style="'+bg+extra+'"></span><span class="lbl">'+f.name+'</span>' + oz;
+  }, function(f){ return state.finish.id === f.id; }, function(f){ gesture("finish", function(){ state.finish = f; state.lastDim = "finish"; if(!COMBO_MEDIA[state.color.n]) state.view = "color"; update(); }); });
+  buildRail("addonRail", ADDONS, function(a){
+    return '<span class="tick">✓</span><span class="lbl">'+a.name+'</span>';
+  }, function(a){ return !!state.addons[a.id]; }, function(a){
+    gesture("addon", function(){
+      if(state.addons[a.id]) delete state.addons[a.id]; else state.addons[a.id] = a;
+      update();
+    });
+  });
+  document.querySelectorAll("#addonRail .opt").forEach(function(o){ o.classList.add("addon"); });
+  /* bottle shelf, grouped by family */
+  var famWrap = document.getElementById("colorFamilies");
+  famWrap.innerHTML = "";
+  FAMILIES.forEach(function(fam){
+    var div = document.createElement("div"); div.className = "family";
+    div.innerHTML = "<h4>" + fam.name + "</h4>";
+    var wrap = document.createElement("div"); wrap.className = "shelf-wrap";
+    var shelf = document.createElement("div"); shelf.className = "shelf";
+    fam.colors.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "bottle" + (state.color.n === c.n ? " sel" : "");
+      b.innerHTML = '<img src="assets/bottles/n'+c.n+'.jpg" alt="'+c.name+' oje şişesi" loading="lazy" /><span class="b-name">'+c.name+'</span><span class="b-no">No '+c.n+'</span>';
+      b.setAttribute("aria-pressed", state.color.n === c.n ? "true" : "false");
+      b.setAttribute("aria-label", c.name + " rengini seç");
+      b.addEventListener("click", function(){
+        if(state.color.n === c.n) return;
+        gesture("color", function(){ state.color = c; state.view = "color"; state.lastDim = "color"; update(); });
+      });
+      shelf.appendChild(b);
+    });
+    wrap.appendChild(shelf); div.appendChild(wrap); famWrap.appendChild(div);
+  });
+}
+
+function addonNames(){
+  var names = Object.keys(state.addons).map(function(k){ return state.addons[k].name; });
+  return names.length ? names.join(", ") : "Yok";
+}
+function shapeName(){ var s = SHAPES.filter(function(x){ return x.id === state.shape; })[0]; return s ? s.name : ""; }
+
+function update(){
+  applyMedia(); refreshRails();
+  document.getElementById("dsText").innerHTML =
+    "<b>Tasarımın:</b> " + shapeName() + " · " + state.length.name + " · <b>" + state.color.name + " (No " + state.color.n + ")</b> · " + state.finish.name + " bitiş · Süsler: " + addonNames();
+  document.getElementById("finaleSummary").textContent =
+    shapeName() + " · " + state.length.name + " · " + state.color.name + " (No " + state.color.n + ") · " + state.finish.name + " bitiş · Süsler: " + addonNames();
+}
+
+document.getElementById("viewDesign").addEventListener("click", function(){
+  var target = document.getElementById("finale");
+  if(lenis) lenis.scrollTo(target); else target.scrollIntoView({ behavior:"smooth" });
+});
+
+update();
+if(hasGsap && typeof ScrollTrigger !== "undefined" && !reduced){
+  gsap.from(".step-block", { y:44, opacity:0, duration:.8, stagger:.12, ease:"power2.out",
+    scrollTrigger:{ trigger:".controls", start:"top 80%" } });
+}
+
+/* ===== RITUAL: scrolling performs the manicure — 3 acts on the sticky stage.
+   Act 1: the hero bottle's cap unscrews and lifts off the real bottle photo, the
+   loaded brush rises beside it and a drop grows and falls.
+   Act 2: the brush paints the real hand's nails one by one (measured nail masks,
+   each filling cuticle→tip in sync with the brush tip sitting on that nail).
+   Act 3: a second coat deepens the color, a shine sweep crosses, and the finished
+   color's name lands big on the stage with the lab CTA. Every visual is a pure
+   function of scroll progress, so scrolling back up undoes the manicure act by act. ===== */
+var RITUAL_HEX = "#a31630";
+var ritualRefs = [];
+(function buildRitualNails(){
+  var layer = document.getElementById("ritualNails");
+  if(!layer) return;
+  var byNail = {};
+  NAILS.forEach(function(nail, ni){
+    var h = nail.h, d = nailPath("badem", nail.w, h);
+    var g = el("g", { transform:"translate("+nail.cx+","+nail.y+") rotate("+nail.r+")" });
+    var clipId = "rn" + ni;
+    var defs = el("defs", {}); var cp = el("clipPath", { id:clipId });
+    cp.appendChild(el("path", { d:d })); defs.appendChild(cp); g.appendChild(defs);
+    var inner = el("g", { "clip-path":"url(#"+clipId+")" });
+    var coat1 = el("g", {});
+    var tint = el("path", { d:d, fill:RITUAL_HEX, opacity:.5 });
+    tint.setAttribute("style", "mix-blend-mode:multiply");
+    coat1.appendChild(tint);
+    coat1.appendChild(el("path", { d:d, fill:RITUAL_HEX, opacity:.5 }));
+    inner.appendChild(coat1);
+    var coat2 = el("path", { d:d, fill:RITUAL_HEX, opacity:0 });
+    inner.appendChild(coat2);
+    var gloss = el("ellipse", { cx:-nail.w*.16, cy:-h*.55, rx:nail.w*.30, ry:h*.36, fill:"url(#glossGrad)", opacity:0 });
+    inner.appendChild(gloss);
+    g.appendChild(inner);
+    layer.appendChild(g);
+    byNail[ni] = { coat1:coat1, coat2:coat2, gloss:gloss, nail:nail };
+  });
+  [4,3,2,1,0].forEach(function(ni){ ritualRefs.push(byNail[ni]); }); /* paint order: index → thumb */
+})();
+
+var rWrap = document.getElementById("ritualWrap");
+var rCap = document.getElementById("bottleCap");
+var rNeck = document.getElementById("neckGlow");
+var rBrushFull = document.getElementById("brushFull");
+var rDrop = document.getElementById("ritualDrop");
+var rGlow = document.getElementById("stageGlow");
+var rSceneBottle = document.getElementById("sceneBottle");
+var rSceneHand = document.getElementById("sceneHand");
+var rBrushTip = document.getElementById("brushTip");
+var rSweep = document.getElementById("shineSweep");
+var rName = document.getElementById("stageColorName");
+var rPct = document.getElementById("ritualPct");
+var rRing = document.getElementById("ritualRing");
+var rBar = document.getElementById("ritualProgress");
+var rCta = document.getElementById("ritualCta");
+var rTexts = document.querySelectorAll(".act-text");
+var rSteps = document.querySelectorAll("#ritualSteps li");
+var ACT_ENDS = [.30, .65, 1.001];
+function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+function seg(p, a, b){ return clamp01((p - a) / (b - a)); }
+function eo(t){ return 1 - Math.pow(1 - t, 3); }
+function eio(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2; }
+function strokePos(k, f){
+  var nail = ritualRefs[k].nail;
+  var x0 = nail.cx - nail.w*.34, y0 = nail.y - nail.h*.14;
+  var x1 = nail.cx + nail.w*.22, y1 = nail.y - nail.h*.88;
+  return [x0 + (x1 - x0)*f, y0 + (y1 - y0)*f - Math.sin(f*Math.PI)*7];
+}
+function setRitual(p){
+  paintP = p;
+  drawFrame(Math.round(p * (FRAME_COUNT - 1)));
+  var a1 = seg(p, 0, .30), a2 = seg(p, .30, .65), a3 = seg(p, .65, 1);
+  /* Act 1 — cap unscrews and lifts, loaded brush rises, a drop grows and falls */
+  var capT = eo(seg(a1, 0, .62));
+  rCap.style.transform = "translate(" + (capT*11).toFixed(1) + "%," + (-capT*54).toFixed(1) + "%) rotate(" + (-capT*17).toFixed(1) + "deg)";
+  var xf = seg(p, .285, .35);
+  rNeck.style.opacity = (seg(a1, .22, .6) * (1 - xf)).toFixed(2);
+  var bIn = eo(seg(a1, .3, .88));
+  rBrushFull.style.opacity = (bIn * (1 - seg(p, .285, .345))).toFixed(2);
+  rBrushFull.style.transform = "translate(" + ((1-bIn)*7).toFixed(1) + "%," + ((1-bIn)*10).toFixed(1) + "%) rotate(" + ((1-bIn)*9).toFixed(1) + "deg) scale(" + (.92 + bIn*.08).toFixed(3) + ")";
+  rGlow.style.opacity = (.25 + a1*.5).toFixed(2);
+  var dg = seg(a1, .55, .75), df = seg(a1, .78, .97);
+  rDrop.style.opacity = (dg * (1 - df)).toFixed(2);
+  rDrop.style.top = (79 + df*11.5).toFixed(1) + "%";
+  rDrop.style.transform = "scale(" + (.35 + dg*.65).toFixed(2) + "," + (.35 + dg*.65 + df*.55).toFixed(2) + ")";
+  /* scene change: bottle → hand (bottle dips out first, hand fades in after —
+     no double exposure of the bottle ghosting through the hand) */
+  var bOut = seg(p, .285, .34), hIn = seg(p, .315, .385);
+  rSceneBottle.style.opacity = (1 - bOut).toFixed(2);
+  rSceneBottle.style.visibility = bOut >= 1 ? "hidden" : "visible";
+  rSceneBottle.style.transform = "scale(" + (1 - bOut*.035).toFixed(3) + ")";
+  rSceneHand.style.opacity = hIn.toFixed(2);
+  rSceneHand.style.visibility = hIn <= 0 ? "hidden" : "visible";
+  /* Act 2 — the brush paints the nails one by one */
+  var t = a2 * 5;
+  ritualRefs.forEach(function(ref, k){
+    ref.coat1.setAttribute("transform", "scale(1," + eio(clamp01(t - k)).toFixed(3) + ")");
+  });
+  var pos;
+  if(t <= 0) pos = strokePos(0, 0);
+  else if(t >= 5) pos = strokePos(4, 1);
+  else { var kk = Math.floor(t); pos = strokePos(kk, t - kk); }
+  rBrushTip.style.left = (pos[0]/1120*100).toFixed(2) + "%";
+  rBrushTip.style.top = (pos[1]/1560*100).toFixed(2) + "%";
+  rBrushTip.style.opacity = (seg(p, .325, .385) * (1 - seg(p, .635, .685))).toFixed(2);
+  rBrushTip.style.transform = "translate(-10%,-96%) rotate(" + (-7 + Math.sin(t*Math.PI)*3.5).toFixed(1) + "deg)";
+  /* Act 3 — second coat deepens, shine sweeps across, the color name lands */
+  var deepen = seg(a3, 0, .5), shine = seg(a3, .45, .92);
+  ritualRefs.forEach(function(ref){
+    ref.coat2.setAttribute("opacity", (deepen*.38).toFixed(2));
+    ref.gloss.setAttribute("opacity", (shine*.95).toFixed(2));
+  });
+  rSweep.style.opacity = Math.sin(shine*Math.PI).toFixed(2);
+  rSweep.style.transform = "translateX(" + (-160 + shine*480).toFixed(0) + "%) skewX(-14deg)";
+  var nameT = eo(seg(p, .845, .905));
+  rName.style.opacity = nameT.toFixed(2);
+  rName.style.transform = "translateY(" + ((1-nameT)*14).toFixed(1) + "px)";
+  /* HUD, act texts, side checklist */
+  rBar.style.width = (p*100).toFixed(1) + "%";
+  rPct.textContent = "%" + Math.round(p*100);
+  rRing.style.strokeDashoffset = (119.4 * (1 - p)).toFixed(1);
+  rCta.classList.toggle("show", p > .93);
+  var active = p < .30 ? 0 : p < .65 ? 1 : 2;
+  rTexts.forEach(function(tx, i){ tx.classList.toggle("on", i === active); });
+  rSteps.forEach(function(li, i){
+    var done = p >= ACT_ENDS[i] - .001;
+    li.classList.toggle("done", done);
+    li.classList.toggle("active", i === active && !done);
+    li.querySelector(".st-ic").textContent = done ? "✓" : String(i + 1);
+  });
+}
+var ritualTick = false;
+function ritualFromScroll(){
+  var r = rWrap.getBoundingClientRect();
+  var total = r.height - window.innerHeight;
+  setRitual(total > 0 ? clamp01(-r.top / total) : 0);
+}
+function ritualScroll(){
+  if(!ritualTick){ ritualTick = true; requestAnimationFrame(function(){ ritualTick = false; ritualFromScroll(); }); }
+}
+window.addEventListener("scroll", ritualScroll, { passive:true });
+window.addEventListener("resize", ritualFromScroll);
+ritualFromScroll();
+})();
+</script>
+<script>
+/* ===== NAZLICAN scene — one pre-produced video file, played as-is.
+   The scene was edited offline as a real montage (ffmpeg), in the same
+   way as the lab's promo videos: the licensed real bunny footage
+   (Pexels video 8434081 — a lop-eared bunny that turns, hops forward
+   toward the camera and stops facing it) with everything composited
+   INTO the file itself: the glossy heart it carries in front of it,
+   a suspense freeze with a soft heartbeat, the flaming arrow flying
+   in and striking the heart, the heart explosion, and the song clip
+   (the user's own file, cut 2:02-2:30) embedded as the video's audio
+   track, starting exactly at the impact while gentle hearts fall over
+   the held final frame until a soft fade-out. The page adds NO live
+   effects on top of the video: pressing the heart simply opens the
+   stage and plays the file; it closes when the file ends. ===== */
+(function(){
+"use strict";
+var btn = document.getElementById("nazliBtn"),
+    stage = document.getElementById("nazliStage"),
+    video = document.getElementById("bunnyVideo");
+var playing = false;
+function openNazli(){
+  if(playing) return;
+  playing = true;
+  stage.classList.add("open");
+  document.body.style.overflow = "hidden";
+  try { video.currentTime = 0; } catch(e){}
+  try { var p = video.play(); if(p && p.catch) p.catch(function(){}); } catch(e){}
+}
+function closeNazli(fadeMs){
+  if(!playing) return;
+  playing = false;
+  try { video.pause(); } catch(e){}
+  var done = function(){
+    if(playing) return;
+    stage.classList.remove("open");
+    stage.style.opacity = "";
+    document.body.style.overflow = "";
+  };
+  if(fadeMs){
+    var an = stage.animate([{opacity:1},{opacity:0}], { duration:fadeMs, easing:"ease-out", fill:"forwards" });
+    if(an && an.finished) an.finished.then(done).catch(done);
+    setTimeout(done, fadeMs + 500);
+  } else done();
+}
+btn.addEventListener("click", openNazli);
+stage.addEventListener("click", function(){ closeNazli(450); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeNazli(450); });
+video.addEventListener("ended", function(){ setTimeout(function(){ closeNazli(0); }, 350); });
+})();
+</script>
+<script>
+/* ===== NAZLICAN 3D HEART — a living CRYSTAL GLASS heart, rendered
+   in real time. Sculpted heart geometry (extruded outline, deep
+   rounded bevel) as a transmission shell (thickness + ior refraction)
+   around a smaller deep-red core with a faint inner glow, lit by a
+   painted warm studio environment fed through PMREM — so the glass
+   bends the backdrop wall behind it and sharp strip highlights
+   travel across its surface as it slowly turns. The beat is a real
+   heartbeat pattern: a lub-dub double pulse on a 1.15s cycle, synced
+   with the CSS halo behind it. Tiny heart sprites and gold sparks
+   drift up around it. If WebGL is unavailable the canvas simply
+   stays empty and the button text still works. ===== */
+(function(){
+"use strict";
+var cv = document.getElementById("nazHeart3d");
+if(!cv || typeof THREE === "undefined") return;
+var renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true, alpha:true }); }
+catch(e){ return; }
+var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(33, 1.06, .1, 60);
+camera.position.set(0, .05, 7.4);
+camera.lookAt(0, 0, 0);
+
+/* painted environment: deep-rose room, two warm softboxes and a golden
+   overhead strip — PMREM turns it into living reflections on the heart */
+var ec = document.createElement("canvas"); ec.width = 1024; ec.height = 512;
+var g2 = ec.getContext("2d");
+var lg = g2.createLinearGradient(0, 0, 0, 512);
+lg.addColorStop(0, "#6b3247"); lg.addColorStop(.45, "#331420"); lg.addColorStop(1, "#12060a");
+g2.fillStyle = lg; g2.fillRect(0, 0, 1024, 512);
+function glow(x, y, r, col){
+  var rg = g2.createRadialGradient(x, y, 0, x, y, r);
+  rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)");
+  g2.fillStyle = rg; g2.fillRect(x - r, y - r, r * 2, r * 2);
+}
+glow(180, 210, 190, "rgba(255,240,220,.95)");
+glow(844, 210, 190, "rgba(255,228,200,.9)");
+glow(512, 36, 320, "rgba(255,205,140,.55)");
+glow(512, 480, 330, "rgba(190,60,70,.45)");
+g2.fillStyle = "rgba(255,250,238,.92)";
+g2.shadowColor = "rgba(255,250,238,.9)"; g2.shadowBlur = 26;
+g2.fillRect(158, 118, 42, 200); g2.fillRect(824, 118, 42, 200);
+g2.shadowBlur = 0;
+/* extra razor-thin bright strips — these draw the sharp, layered
+   highlight streaks that travel over the glass as it turns */
+g2.fillStyle = "rgba(255,255,255,.98)";
+g2.shadowColor = "rgba(255,255,255,.95)"; g2.shadowBlur = 10;
+g2.fillRect(238, 96, 10, 260); g2.fillRect(776, 96, 10, 260);
+g2.fillRect(330, 52, 364, 9);
+g2.shadowBlur = 0;
+g2.fillStyle = "rgba(255,214,170,.85)";
+g2.fillRect(96, 300, 120, 7); g2.fillRect(808, 300, 120, 7);
+var envTex = new THREE.CanvasTexture(ec);
+envTex.mapping = THREE.EquirectangularReflectionMapping;
+var pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromEquirectangular(envTex).texture;
+
+var key = new THREE.DirectionalLight(0xfff0da, .85);
+key.position.set(3, 4.5, 6);
+scene.add(key);
+var rim = new THREE.PointLight(0xff5f7a, .9, 30);
+rim.position.set(-4.5, 1.5, -3.5);
+scene.add(rim);
+var gold = new THREE.PointLight(0xffc46b, .5, 30);
+gold.position.set(4, -2.5, 3);
+scene.add(gold);
+scene.add(new THREE.HemisphereLight(0xffd9c4, 0x2a0a12, .35));
+
+/* the heart outline — symmetric, sculpted by a deep bevel */
+var hs = new THREE.Shape();
+hs.moveTo(0, -1.72);
+hs.bezierCurveTo(.92, -.92, 1.82, -.08, 1.82, .55);
+hs.bezierCurveTo(1.82, 1.28, 1.16, 1.74, .62, 1.64);
+hs.bezierCurveTo(.3, 1.58, .12, 1.34, 0, 1.06);
+hs.bezierCurveTo(-.12, 1.34, -.3, 1.58, -.62, 1.64);
+hs.bezierCurveTo(-1.16, 1.74, -1.82, 1.28, -1.82, .55);
+hs.bezierCurveTo(-1.82, -.08, -.92, -.92, 0, -1.72);
+var hGeo = new THREE.ExtrudeGeometry(hs, {
+  depth:.8, steps:2, bevelEnabled:true, bevelThickness:.42, bevelSize:.3,
+  bevelSegments:9, curveSegments:48
+});
+hGeo.center();
+
+/* backdrop inside the scene: a warm rose glow wall. It is what the
+   glass heart refracts, and it deepens the space behind it */
+var bc = document.createElement("canvas"); bc.width = 512; bc.height = 512;
+var bg2 = bc.getContext("2d");
+var brg = bg2.createRadialGradient(256, 215, 30, 256, 256, 330);
+brg.addColorStop(0, "#8a2f42"); brg.addColorStop(.45, "#57182a"); brg.addColorStop(1, "#1c060e");
+bg2.fillStyle = brg; bg2.fillRect(0, 0, 512, 512);
+var bglow = bg2.createRadialGradient(150, 150, 4, 150, 150, 130);
+bglow.addColorStop(0, "rgba(255,190,170,.5)"); bglow.addColorStop(1, "rgba(255,190,170,0)");
+bg2.fillStyle = bglow; bg2.fillRect(0, 0, 512, 512);
+var backdrop = new THREE.Mesh(
+  new THREE.PlaneGeometry(17, 17),
+  new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(bc) })
+);
+backdrop.position.set(0, 0, -4.2);
+scene.add(backdrop);
+
+/* CRYSTAL GLASS heart — not painted plastic: a transmission shell
+   (real refraction through `thickness`, ior 1.52, near-zero roughness
+   under a clearcoat) wrapped around a smaller deep-red core that
+   glows faintly from inside. The shell bends the backdrop and the
+   studio environment; the core gives the red its internal depth. */
+var core = new THREE.Mesh(hGeo, new THREE.MeshPhysicalMaterial({
+  color:new THREE.Color(0xc2001f).convertSRGBToLinear(),
+  emissive:new THREE.Color(0x52000f).convertSRGBToLinear(),
+  metalness:0, roughness:.32, clearcoat:.5, clearcoatRoughness:.3,
+  envMapIntensity:.7
+}));
+core.scale.setScalar(.78);
+var heart = new THREE.Mesh(hGeo, new THREE.MeshPhysicalMaterial({
+  color:new THREE.Color(0xffffff).convertSRGBToLinear(),
+  metalness:0, roughness:.06,
+  transmission:.94, thickness:1.7, ior:1.52,
+  clearcoat:1, clearcoatRoughness:.06,
+  envMapIntensity:1.7
+}));
+var heartGroup = new THREE.Group();
+heartGroup.add(core);
+heartGroup.add(heart);
+scene.add(heartGroup);
+
+/* drifting particles: tiny hearts + gold sparks rising around it */
+function heartTexture(){
+  var c = document.createElement("canvas"); c.width = c.height = 64;
+  var x = c.getContext("2d");
+  x.translate(32, 32); x.fillStyle = "#fff";
+  x.beginPath();
+  x.moveTo(0, 12);
+  x.bezierCurveTo(20, -4, 12, -22, 0, -10);
+  x.bezierCurveTo(-12, -22, -20, -4, 0, 12);
+  x.fill();
+  return new THREE.CanvasTexture(c);
+}
+function dotTexture(){
+  var c = document.createElement("canvas"); c.width = c.height = 64;
+  var x = c.getContext("2d");
+  var rg = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  rg.addColorStop(0, "rgba(255,255,255,1)"); rg.addColorStop(.4, "rgba(255,255,255,.5)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = rg; x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+function makePoints(n, tex, size, cols, spread, rise){
+  var pos = new Float32Array(n * 3), col = new Float32Array(n * 3), seed = [];
+  var palette = cols.map(function(h){ return new THREE.Color(h).convertSRGBToLinear(); });
+  for(var i = 0; i < n; i++){
+    pos[i*3] = (Math.random() - .5) * spread;
+    pos[i*3+1] = (Math.random() - .5) * 4.6;
+    pos[i*3+2] = -1.2 - Math.random() * 1.6;
+    var cc = palette[i % palette.length];
+    col[i*3] = cc.r; col[i*3+1] = cc.g; col[i*3+2] = cc.b;
+    seed.push({ s:.5 + Math.random(), p:Math.random() * Math.PI * 2, r:rise * (.6 + Math.random() * .8) });
+  }
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  var mat = new THREE.PointsMaterial({ size:size, map:tex, transparent:true, opacity:.85,
+    vertexColors:true, depthWrite:false, sizeAttenuation:true });
+  var pts = new THREE.Points(geo, mat);
+  pts.userData = { seed:seed, spread:spread };
+  scene.add(pts);
+  return pts;
+}
+var pHearts = makePoints(22, heartTexture(), .34, ["#ff5f7a", "#ff8fa3", "#e01030", "#ffb3c1"], 5.4, .16);
+var pSparks = makePoints(34, dotTexture(), .13, ["#ffd98a", "#fff3d6", "#ffb703"], 6.0, .26);
+
+function beatScale(t){
+  function pulse(c, w){ var d = Math.abs(t - c); d = Math.min(d, 1 - d); return Math.exp(-(d * d) / (2 * w * w)); }
+  return 1 + .085 * pulse(.10, .045) + .13 * pulse(.31, .055);
+}
+function drift(pts, elapsed){
+  var pos = pts.geometry.attributes.position, seed = pts.userData.seed, spread = pts.userData.spread;
+  for(var i = 0; i < seed.length; i++){
+    var sd = seed[i];
+    var y = ((elapsed * sd.r + sd.p * 2.2 + 2.3) % 4.6) - 2.3;
+    pos.array[i*3+1] = y;
+    pos.array[i*3] = Math.sin(elapsed * .5 * sd.s + sd.p) * .35 + Math.sin(sd.p * 7) * spread * .42;
+  }
+  pos.needsUpdate = true;
+}
+function sizeHeart(){
+  var w = cv.clientWidth || 320, h = cv.clientHeight || 300;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+sizeHeart();
+window.addEventListener("resize", sizeHeart);
+
+var visible = true;
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }, { threshold:.05 }).observe(cv);
+}
+/* one-time self-check: on renderers where the r128 transmission pass
+   whites out (seen in software WebGL), the heart would show as a flat
+   white silhouette. Sample the centre pixel after the first frames;
+   if it is blown white, fall back to a transparent tinted-glass shell
+   over the same red core — still crystal, still depth, everywhere. */
+var glassChecked = false;
+function verifyGlass(){
+  if(glassChecked) return;
+  glassChecked = true;
+  try {
+    renderer.render(scene, camera);
+    var gl = renderer.getContext();
+    var px = new Uint8Array(4);
+    gl.readPixels(cv.width >> 1, cv.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    if(px[0] > 232 && px[1] > 222 && px[2] > 222){
+      heart.material.transmission = 0;
+      heart.material.transparent = true;
+      heart.material.opacity = .42;
+      heart.material.color = new THREE.Color(0xff7285).convertSRGBToLinear();
+      heart.material.roughness = .05;
+      heart.material.envMapIntensity = 2.2;
+      heart.material.needsUpdate = true;
+    }
+  } catch(e){}
+}
+setTimeout(verifyGlass, 800);
+
+var start = performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!visible || document.hidden) { start = now - (start ? 0 : 0); return; }
+  var t = (now - start) / 1000;
+  var bs = beatScale((t % 1.15) / 1.15);
+  heartGroup.scale.set(bs, 1 + (bs - 1) * .72, 1 + (bs - 1) * .55);
+  heartGroup.rotation.y = Math.sin(t * .55) * .24;
+  heartGroup.rotation.x = Math.sin(t * .42) * .05;
+  heartGroup.position.y = Math.sin(t * 1.4) * .045;
+  drift(pHearts, t);
+  drift(pSparks, t * 1.4);
+  renderer.render(scene, camera);
+}
+if(RM){
+  heartGroup.rotation.y = .18;
+  renderer.render(scene, camera);
+} else {
+  requestAnimationFrame(frame);
+}
+})();
+</script>
+</body>
+</html>
